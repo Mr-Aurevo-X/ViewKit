@@ -1,0 +1,29 @@
+[[permission]]
+identifier = "allow-fetch-feeds"
+description = "Lit les flux publics déclarés"
+commands.allow = ["fetch_feeds"]
+
+[[permission]]
+identifier = "allow-read-cache"
+description = "Lit le cache local du journal"
+commands.allow = ["read_cache"]
+
+[[permission]]
+identifier = "allow-write-cache"
+description = "Écrit le cache local du journal"
+commands.allow = ["write_cache"]
+
+[[permission]]
+identifier = "allow-translate-texts"
+description = "Traduit un titre ou un extrait public vers le français ou l'anglais"
+commands.allow = ["translate_texts"]
+
+[[permission]]
+identifier = "allow-read-market"
+description = "Lit les cours publics (CoinGecko) et l'indice Fear & Greed (alternative.me)"
+commands.allow = ["read_market", "read_global", "read_coin", "read_chart", "read_fear_greed"]
+
+[[permission]]
+identifier = "allow-check-update"
+description = "Vérifie la dernière release publique sur GitHub et règle cette vérification"
+commands.allow = ["check_update", "set_update_check"]

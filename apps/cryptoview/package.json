@@ -1,0 +1,43 @@
+{
+  "name": "cryptoview",
+  "version": "0.4.0",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mr-Aurevo-X/ViewKit.git",
+    "directory": "apps/cryptoview"
+  },
+  "author": "Mr-Aurevo-X",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 1420 --host 127.0.0.1 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "desktop": "tauri dev",
+    "installer": "node scripts/build-installer.mjs --bundles nsis",
+    "android": "node scripts/build-installer.mjs android build --apk --target aarch64",
+    "tauri": "tauri",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --import ./tests/register.mjs --test tests/reader.test.ts tests/i18n.test.ts tests/market.test.ts tests/edition.test.ts tests/ci.test.ts tests/sources.test.ts",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-opener": "2.7.3",
+    "@viewkit/core": "0.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "10.16.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0"
+  }
+}

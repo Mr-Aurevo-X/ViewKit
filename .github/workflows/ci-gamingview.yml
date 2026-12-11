@@ -1,0 +1,51 @@
+# Copyright (C) 2026 Mr-Aurevo-X
+# SPDX-License-Identifier: GPL-3.0-or-later
+# CI de GamingView : tourne quand l'app, le cœur ou les dépendances changent.
+# Le build Windows est dans windows.yml, lancé à la main : ses minutes comptent double.
+
+name: CI GamingView
+
+on:
+  pull_request:
+    paths:
+      - "apps/gamingview/**"
+      - "packages/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/ci-gamingview.yml"
+  push:
+    branches: [main]
+    paths:
+      - "apps/gamingview/**"
+      - "packages/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/ci-gamingview.yml"
+  workflow_dispatch:
+
+# Un nouveau commit annule le run encore en cours sur la même branche.
+concurrency:
+  group: ci-gamingview-${{ github.ref }}
+  cancel-in-progress: true
+
+# Read-only token: no job here writes to the repository.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+        working-directory: apps/gamingview
+      - run: npm run build
+        working-directory: apps/gamingview

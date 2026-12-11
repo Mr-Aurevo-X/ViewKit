@@ -1,0 +1,18 @@
+name: Idea or new source
+description: Suggest a feature or a news feed.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options: [PluriView, CryptoView, GamingView, All]
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What you would like and why. For a feed, give its address.
+    validations:
+      required: true

@@ -1,0 +1,46 @@
+{
+  "name": "gamingview",
+  "version": "0.8.0",
+  "license": "GPL-3.0-or-later",
+  "description": "Journal local des jeux vidéo, de l'IA, de l'informatique et du matériel.",
+  "private": true,
+  "author": "Mr-Aurevo-X (https://github.com/Mr-Aurevo-X)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mr-Aurevo-X/ViewKit.git",
+    "directory": "apps/gamingview"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 1420 --host 127.0.0.1 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "desktop": "tauri dev",
+    "installer": "node scripts/build-installer.mjs --bundles nsis",
+    "android": "node scripts/build-installer.mjs android --apk --target aarch64 --ci",
+    "verify": "npm run check && npm run build && cargo test --manifest-path src-tauri/Cargo.toml && npm run installer && node scripts/scan-build-paths.mjs",
+    "tauri": "tauri",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --import ./tests/register.mjs --test tests/reader.test.ts tests/i18n.test.ts tests/prices.test.ts tests/boards.test.ts tests/history.test.ts tests/edition.test.ts tests/updates.test.ts tests/ci.test.ts tests/sources.test.ts",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "release": "node scripts/publish-release.mjs --preflight && npm run installer && node scripts/release-manifest.mjs && node scripts/publish-release.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0",
+    "@tauri-apps/plugin-opener": "2.7.3",
+    "@viewkit/core": "0.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "10.16.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.0"
+  }
+}

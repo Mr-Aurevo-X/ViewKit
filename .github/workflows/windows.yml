@@ -1,0 +1,48 @@
+# Copyright (C) 2026 Mr-Aurevo-X
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Build Windows complet d'une app, lancé à la main depuis l'onglet Actions :
+# les minutes Windows comptent double sur un dépôt privé.
+# Les releases sont construites et testées sur la machine de build.
+
+name: Windows
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: App à construire
+        type: choice
+        options: [pluriview, cryptoview, gamingview]
+
+# Read-only token: no job here writes to the repository.
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: apps/${{ inputs.app }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - run: npm ci
+        working-directory: .
+      - run: npm run build
+      - name: cargo test
+        working-directory: apps/${{ inputs.app }}/src-tauri
+        run: cargo test
+      - name: Installeur sans chemin de la machine de build (tous les bundles)
+        run: node scripts/build-installer.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ${{ inputs.app }}-windows
+          path: apps/${{ inputs.app }}/src-tauri/target/release/bundle/**
+          if-no-files-found: error

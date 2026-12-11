@@ -1,0 +1,26 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+.env.*
+.secrets/
+*.key
+src-tauri/target/
+.DS_Store
+Thumbs.db
+
+# Signing material and Android binaries never go into Git
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.apk
+*.aab
+key.properties
+keystore.properties
+apps/*/src-tauri/gen/android/gradle/wrapper/gradle-wrapper.jar
+
+# Agent instructions: kept locally, not published
+AGENTS.md
+apps/*/AGENTS.md

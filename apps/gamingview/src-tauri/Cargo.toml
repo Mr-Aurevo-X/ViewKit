@@ -1,0 +1,36 @@
+[package]
+name = "gamingview"
+version = "0.8.0"
+description = "GamingView, journal local des jeux vidéo, de l'IA, de l'informatique et du matériel"
+authors = ["Mr-Aurevo-X"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/Mr-Aurevo-X/ViewKit"
+homepage = "https://github.com/Mr-Aurevo-X/GamingView-Releases"
+edition = "2021"
+rust-version = "1.92"
+
+[lib]
+name = "gamingview_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "=2.8.0", features = [] }
+
+[dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "brotli"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "=2.13.0", features = [] }
+tauri-plugin-opener = "=2.7.3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+url = "2"
+
+[dev-dependencies]
+http = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

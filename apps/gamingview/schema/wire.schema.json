@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://gamingview.local/schema/wire.schema.json",
+  "title": "GamingView wire",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generatedAt", "fetchedAt", "stale", "windowDays", "stories", "health"],
+  "properties": {
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "fetchedAt": { "type": "string", "format": "date-time" },
+    "stale": { "type": "boolean" },
+    "notice": { "type": ["string", "null"] },
+    "windowDays": { "type": "integer", "minimum": 1 },
+    "stories": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/story" }
+    },
+    "health": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/health" }
+    }
+  },
+  "$defs": {
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "summary", "summaryOutlet", "url", "desks", "category", "language", "importance", "publishedAt", "actors", "sources", "verification"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "summaryOutlet": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "desks": { "type": "array", "items": { "enum": ["gaming", "ia", "informatique", "industrie"] } },
+        "category": { "type": "string" },
+        "language": { "enum": ["fr", "en", "de"] },
+        "importance": { "enum": ["important", "standard"] },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "actors": { "type": "array", "items": { "type": "string" } },
+        "verification": { "enum": ["single_source", "cross_checked"] },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["outletId", "outlet", "url", "title", "language", "kind", "publishedAt"],
+            "properties": {
+              "outletId": { "type": "string" },
+              "outlet": { "type": "string" },
+              "url": { "type": "string", "format": "uri" },
+              "title": { "type": "string" },
+              "language": { "enum": ["fr", "en", "de"] },
+              "kind": { "enum": ["presse", "officielle", "laboratoire", "specialiste"] },
+              "publishedAt": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      }
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "outlet", "desk", "ok", "status", "error", "items", "ms"],
+      "properties": {
+        "id": { "type": "string" },
+        "outlet": { "type": "string" },
+        "desk": { "enum": ["gaming", "ia", "informatique", "industrie"] },
+        "ok": { "type": "boolean" },
+        "status": { "type": ["integer", "null"] },
+        "error": { "type": ["string", "null"] },
+        "items": { "type": "integer", "minimum": 0 },
+        "ms": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

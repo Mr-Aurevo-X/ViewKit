@@ -1,0 +1,29 @@
+[[permission]]
+identifier = "allow-fetch-feeds"
+description = "Lit les flux publics déclarés"
+commands.allow = ["fetch_feeds"]
+
+[[permission]]
+identifier = "allow-read-cache"
+description = "Lit le cache local du journal"
+commands.allow = ["read_cache"]
+
+[[permission]]
+identifier = "allow-write-cache"
+description = "Écrit le cache local du journal"
+commands.allow = ["write_cache"]
+
+[[permission]]
+identifier = "allow-translate-texts"
+description = "Traduit un titre ou un extrait public vers le français ou l'anglais"
+commands.allow = ["translate_texts"]
+
+[[permission]]
+identifier = "allow-read-prices"
+description = "Lit l'indice public des prix de composants"
+commands.allow = ["read_prices", "read_model_prices", "read_price_history"]
+
+[[permission]]
+identifier = "allow-check-update"
+description = "Lit le numéro de la dernière version publiée, sans rien télécharger"
+commands.allow = ["check_update"]
