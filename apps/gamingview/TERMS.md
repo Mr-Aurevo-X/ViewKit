@@ -42,4 +42,4 @@ Issues are welcome (bugs, ideas). Pull requests are not accepted. Security issue
 
 ## 6. Governing law
 
-French law. Disputes: competent courts of the publisher’s domicile, subject to mandatory consumer rules.
+Belgian law. Disputes: competent courts of the publisher’s domicile in Belgium, subject to mandatory consumer rules.
