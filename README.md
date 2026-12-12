@@ -15,7 +15,7 @@ Source code of the Mr-Aurevo-X "View" apps: **PluriView**, **CryptoView** and **
 A local news reader for Belgium, France, Luxembourg, the European Union and the rest of the world.
 
 - **Journal**: a front page that mixes everything, then five desks: Belgium, France, Luxembourg, Europe (EU institutions and legislation only) and World. A story published by two distinct domains within 72 hours is marked *cross-checked*; otherwise it carries a *single source* badge.
-- **Markets**: quotes from free sources that need no key: stock indices (BEL 20, AEX, CAC 40, DAX, Euro Stoxx 50, S&P 500), gold and Brent (Yahoo Finance), EUR/USD, EUR/GBP and EUR/CHF reference rates and ECB key rates (European Central Bank). No crypto: that is CryptoView's job.
+- **Markets**: quotes from free sources that need no key: stock indices (BEL 20, AEX, CAC 40, DAX, Euro Stoxx 50, S&P 500), gold and Brent (Yahoo Finance), EUR/USD, EUR/GBP and EUR/CHF reference rates and ECB key rates (European Central Bank). No crypto: that is CryptoView's job. The Yahoo Finance quotes come from an unofficial, undocumented endpoint that Yahoo does not offer to third parties; it may change or be blocked at any time.
 - **More**: Following, Glossary (politics, law, economics), Charter (method, sources and rights), Settings.
 
 Articles stay in their original language (French, Dutch, German, Luxembourgish, English); translation only happens on request and is labelled as machine translation. Interface in French, English and Dutch. The curated sources are listed in [`apps/pluriview/docs/sources.md`](apps/pluriview/docs/sources.md).
