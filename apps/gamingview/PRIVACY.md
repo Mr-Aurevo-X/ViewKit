@@ -16,6 +16,8 @@ Because the publisher does not gather, store or receive personal data, GDPR righ
 | Settings, followed actors, read stories, theme | WebView `localStorage`, in `%LOCALAPPDATA%\be.gamingview.desktop\EBWebView\` |
 | Feed cache (`wire-cache.json`), translation cache (`translations.json`), price caches (`prices-cache.json`, `model-prices-v2.json`, `price-history.json`) | `%APPDATA%\be.gamingview.desktop\` |
 
+On Linux (Flatpak `org.mraurevox.GamingView`), the same data lives in the app's sandbox: settings in `~/.var/app/org.mraurevox.GamingView/data/be.gamingview.desktop/`, caches in `~/.var/app/org.mraurevox.GamingView/cache/be.gamingview.desktop/`. Outside Flatpak (development build), the XDG folders are used: `~/.local/share/be.gamingview.desktop/`, `~/.cache/be.gamingview.desktop/`.
+
 Nothing in this list is sent anywhere.
 
 ## 3. Network requests (not publisher telemetry)
@@ -31,7 +33,7 @@ GamingView is a reader: it needs the network. Every request goes straight from y
 | Price index | Prices tab: public CSV files of the `pricify-ai/pc-hardware-prices` repository (CC BY 4.0) | `raw.githubusercontent.com` |
 | Price history | Prices tab, older series | `pricedrift.com.au` |
 | Translation | A headline or excerpt in another language: **that text leaves this PC** | `api.mymemory.translated.net` |
-| Version check | Reads `latest.json` of the public `Mr-Aurevo-X/GamingView-Releases` repository at startup, then every 6, 12 or 24 hours. Nothing is downloaded. Can be turned off in Settings | `github.com`, then the GitHub release file hosts (`release-assets.githubusercontent.com`, `objects.githubusercontent.com`) |
+| Version check | Reads `latest.json` of the public `Mr-Aurevo-X/GamingView-Releases` repository at startup, then every 6, 12 or 24 hours. Nothing is downloaded. Can be turned off in Settings On Linux it reads `Mr-Aurevo-X/GamingView-Linux-Releases` instead, only once you turn it on or press the check button (off by default); Flatpak installs the updates. | `github.com`, then the GitHub release file hosts (`release-assets.githubusercontent.com`, `objects.githubusercontent.com`) |
 | Article and release links | Opened in your browser only when **you** click | That site, under its own privacy policy |
 
 Translated, the operator of MyMemory, may keep the text sent for translation under its own terms: do not translate anything private. Translation is limited by MyMemory to a few thousand characters a day per IP address.
@@ -47,6 +49,8 @@ A feed may redirect to another address of its publisher; the app follows the red
 1. Close GamingView.
 2. Uninstall it from Windows Settings › Apps (the uninstaller can also delete the app data).
 3. Delete the folders `%APPDATA%\be.gamingview.desktop\` and `%LOCALAPPDATA%\be.gamingview.desktop\` if they are still there.
+
+On Linux (Flatpak): close GamingView, run `flatpak uninstall --delete-data org.mraurevox.GamingView`.
 
 Nothing else is kept, on this computer or elsewhere by Mr-Aurevo-X.
 

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 Mr-Aurevo-X -->
+<component type="desktop-application">
+  <id>org.mraurevox.PluriView</id>
+  <name>PluriView</name>
+  <summary>Journal local de la Belgique, de l'Europe et du monde</summary>
+  <description>
+    <p>Journal local de la Belgique, de la France, du Luxembourg, de l'Europe et du monde, à partir de flux publics, avec un aperçu des marchés.</p>
+    <p>Local-first : aucune télémétrie, aucun compte. L'application lit seulement les flux et API publics qu'elle déclare. La vérification des nouvelles versions est désactivée par défaut ; les mises à jour arrivent par Flatpak.</p>
+  </description>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="org.mraurevox">
+    <name>Mr-Aurevo-X</name>
+  </developer>
+  <url type="homepage">https://github.com/Mr-Aurevo-X/ViewKit</url>
+  <url type="vcs-browser">https://github.com/Mr-Aurevo-X/ViewKit</url>
+  <launchable type="desktop-id">org.mraurevox.PluriView.desktop</launchable>
+  <provides>
+    <binary>pluriview</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <branding>
+    <color type="primary" scheme_preference="dark">#030304</color>
+  </branding>
+  <releases>
+    <release version="2.1.0" date="2026-12-13"/>
+  </releases>
+</component>

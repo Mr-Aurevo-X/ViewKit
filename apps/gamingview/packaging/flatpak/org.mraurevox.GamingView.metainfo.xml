@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 Mr-Aurevo-X -->
+<component type="desktop-application">
+  <id>org.mraurevox.GamingView</id>
+  <name>GamingView</name>
+  <summary>Journal local des jeux vidéo et de la tech</summary>
+  <description>
+    <p>Journal local des jeux vidéo, de l'IA, de l'informatique et du matériel, à partir de flux publics, avec suivi des prix des composants.</p>
+    <p>Local-first : aucune télémétrie, aucun compte. L'application lit seulement les flux et API publics qu'elle déclare. La vérification des nouvelles versions est désactivée par défaut ; les mises à jour arrivent par Flatpak.</p>
+  </description>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="org.mraurevox">
+    <name>Mr-Aurevo-X</name>
+  </developer>
+  <url type="homepage">https://github.com/Mr-Aurevo-X/ViewKit</url>
+  <url type="vcs-browser">https://github.com/Mr-Aurevo-X/ViewKit</url>
+  <launchable type="desktop-id">org.mraurevox.GamingView.desktop</launchable>
+  <provides>
+    <binary>gamingview</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <branding>
+    <color type="primary" scheme_preference="dark">#030304</color>
+  </branding>
+  <releases>
+    <release version="0.8.0" date="2026-12-13"/>
+  </releases>
+</component>

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=GamingView
+Comment=Journal local des jeux vidéo et de la tech
+Exec=gamingview
+Icon=org.mraurevox.GamingView
+Terminal=false
+Categories=Network;News;
+Keywords=jeux;gaming;matériel;news;IA;
+StartupNotify=true
+StartupWMClass=gamingview

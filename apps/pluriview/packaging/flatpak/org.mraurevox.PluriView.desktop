@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=PluriView
+Comment=Journal local de la Belgique, de l'Europe et du monde
+Exec=pluriview
+Icon=org.mraurevox.PluriView
+Terminal=false
+Categories=Network;News;
+Keywords=actualités;news;belgique;europe;
+StartupNotify=true
+StartupWMClass=pluriview

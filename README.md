@@ -64,6 +64,17 @@ Each release note gives the SHA-256 of its installer. Check it before running th
 Get-FileHash .\PluriView_2.1.0_x64-setup.exe -Algorithm SHA256
 ```
 
+### Linux
+
+Linux builds are Flatpak only (`org.mraurevox.CryptoView`, `org.mraurevox.GamingView`, `org.mraurevox.PluriView`), built locally for now:
+
+```bash
+packaging/build-flatpak.sh pluriview --install
+flatpak run org.mraurevox.PluriView
+```
+
+Updates come through Flatpak. The in-app version check reads `<App>-Linux-Releases` and is off by default. Platform details, data folders and parity notes are in [`PORTING.md`](PORTING.md).
+
 ## Privacy
 
 No account, no telemetry, no Mr-Aurevo-X server. Every request goes straight from your computer to a public feed or data provider, which sees your IP address. Each app's `PRIVACY.md` lists every host it contacts, what stays on your computer and how to delete it all:
@@ -91,7 +102,7 @@ cd src-tauri && cargo test
 npm run installer
 ```
 
-`LANCER.bat` in each app folder starts it in development mode. `npm run installer` builds the Windows NSIS installer without any build-machine path in the executable. Release steps, Android builds and CI are in [`docs/RELEASING.md`](docs/RELEASING.md).
+`LANCER.bat` (Windows) or `LANCER.sh` (Linux: WebKitGTK 4.1 development packages needed) in each app folder starts it in development mode. `npm run installer` builds the Windows NSIS installer without any build-machine path in the executable. Release steps, Android builds and CI are in [`docs/RELEASING.md`](docs/RELEASING.md).
 
 ### Adding a source
 
