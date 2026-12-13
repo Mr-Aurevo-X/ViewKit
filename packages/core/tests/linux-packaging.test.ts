@@ -76,6 +76,21 @@ for (const [app, id] of APPS) {
   });
 }
 
+// WebKitGTK sans rendu DMABUF (contournement de l'erreur Wayland 71 avec NVIDIA, voir les
+// manifests) ne peint pas le contenu d'une fenêtre transparente : sous Linux, la fenêtre doit
+// être opaque. tauri.linux.conf.json ne s'applique qu'aux builds Linux ; Windows garde sa
+// fenêtre transparente (coins arrondis du thème « void »).
+for (const [app] of APPS) {
+  test(`${app} : fenêtre opaque sous Linux, identique à Windows pour le reste`, () => {
+    type Win = Record<string, unknown>;
+    const base = JSON.parse(read(`apps/${app}/src-tauri/tauri.conf.json`)) as { app: { windows: Win[] } };
+    const linux = JSON.parse(read(`apps/${app}/src-tauri/tauri.linux.conf.json`)) as { app: { windows: Win[] } };
+    assert.equal(base.app.windows[0].transparent, true);
+    assert.equal(linux.app.windows.length, base.app.windows.length);
+    assert.deepEqual(linux.app.windows[0], { ...base.app.windows[0], transparent: false });
+  });
+}
+
 test("aucun format Linux autre que Flatpak dans les bundles Tauri", () => {
   for (const [app] of APPS) {
     const conf = JSON.parse(read(`apps/${app}/src-tauri/tauri.conf.json`)) as { bundle: { targets: string } };

@@ -31,7 +31,7 @@ path. Most of the network code (SSRF guards, capped reads, translation) stays in
 | 8 | `scripts/build-android.mjs`: `ANDROID_HOME ?? %LOCALAPPDATA%\Android\Sdk` | PluriView | Already falls back to `homedir()`. On Linux, set `ANDROID_HOME` (`~/Android/Sdk`). Unchanged. |
 | 9 | `scripts/scan-build-paths.mjs` (looks for `gamingview.exe`) | GamingView | Windows and APK check tool, unchanged. |
 | 10 | `LANCER.bat` | all three apps | `LANCER.sh` added (same role: `npm install` if needed, then `npm run desktop`). |
-| 11 | WebView2 (Windows engine) | Tauri | WebKitGTK 4.1 (`webkit2gtk-4.1`), from the GNOME 51 runtime in the Flatpak and from the system in development. The CSP and every feature used work the same (checked screen by screen). In the Flatpak, `WEBKIT_DISABLE_DMABUF_RENDERER=1` avoids a Wayland protocol error (`Error 71`) seen with the NVIDIA driver. |
+| 11 | WebView2 (Windows engine) | Tauri | WebKitGTK 4.1 (`webkit2gtk-4.1`), from the GNOME 51 runtime in the Flatpak and from the system in development. The CSP and every feature used work the same (checked screen by screen). In the Flatpak, `WEBKIT_DISABLE_DMABUF_RENDERER=1` avoids a Wayland protocol error (`Error 71`) seen with the NVIDIA driver; for this reason the window is opaque on Linux (`tauri.linux.conf.json`). |
 | 12 | Custom title bar (`decorations: false`, `transparent`, `shadow`) | `tauri.conf.json`, `title-bar.tsx` | Kept. On Linux, minimise, maximise, close and drag work (checked). `shadow` has no effect on Linux; the CSS rounded corners stay. |
 | 13 | Platform detection with `/Android/` in the user agent | `desktop.ts`, `platform.ts` | Replaced by `detectPlatform` from `@viewkit/core`, which tells Windows, Linux and Android apart. Android is tested first, because its user agent contains "Linux". |
 | 14 | Windows CI (`windows.yml`, `workflow_dispatch`) | `.github/workflows` | Unchanged and **not triggered**. `ci-linux.yml` added (Ubuntu): `npm run check`, `cargo test` of the shared crate and of the three backends, `desktop-file-validate` and `appstreamcli validate`. |
@@ -69,7 +69,8 @@ path. Most of the network code (SSRF guards, capped reads, translation) stays in
 | The Linux check fails while `<App>-Linux-Releases` is private or empty | GitHub answers 404. The apps show "No public Linux release yet" (CryptoView) or "No version has been published online yet" (GamingView, PluriView), without blocking. |
 | CryptoView follows the shared `checkGithubUpdates` setting | If another Mr-Aurevo-X tool (Linux Command, the hubs) already wrote `"checkGithubUpdates": true` to `~/.config/Mr-Aurevo-X/user-settings.json`, CryptoView treats the check as on, since it is the same shared setting. That is the case on the test machine, where Linux Command writes the field as `true` by default. To confirm: keep the shared setting, or use a ViewKit-only key on Linux. |
 | No automatic update inside the app | Same as on Windows: nothing installs itself, Flatpak handles it. |
-| Window `shadow` has no effect on Linux | Tauri and GTK limitation. The CSS border and rounded corners stay. |
+| Window `shadow` has no effect on Linux | Tauri and GTK limitation. |
+| Opaque window on Linux (transparent on Windows) | Without the DMABUF renderer (the `Error 71` workaround), WebKitGTK paints almost nothing in a transparent window: only the wallpaper shows through. `src-tauri/tauri.linux.conf.json` sets `transparent: false` for Linux builds only. The rounded corners of the "void" theme therefore sit in a rectangular window. |
 
 ## Windows and Android status
 
