@@ -6,8 +6,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 // Les workflows sont à la racine du monorepo ViewKit.
-const ci = readFileSync(new URL("../../../.github/workflows/ci-cryptoview.yml", import.meta.url), "utf8");
-const windowsYml = readFileSync(new URL("../../../.github/workflows/windows.yml", import.meta.url), "utf8");
+const ci = readFileSync(new URL("../../../.github/workflows/ci-cryptoview.yml", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const windowsYml = readFileSync(new URL("../../../.github/workflows/windows.yml", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as {
   scripts: Record<string, string>;
 };
