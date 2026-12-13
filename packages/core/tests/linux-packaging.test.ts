@@ -91,6 +91,26 @@ for (const [app] of APPS) {
   });
 }
 
+// Fenêtre opaque sous Linux : pas de coins arrondis ni de marge transparente, sinon le fond
+// sombre de la WebView apparaît derrière le cadre. Marqué par data-platform="linux", que seule
+// la fenêtre desktop Linux reçoit ; Windows et Android gardent leurs coins arrondis transparents.
+for (const [app] of APPS) {
+  test(`${app} : sous Linux le cadre remplit la fenêtre rectangulaire, dans tous les thèmes`, () => {
+    const main = read(`apps/${app}/src/main.tsx`);
+    assert.match(main, /squareWindowPlatform\(inDesktop\(\)\)/);
+    assert.match(main, /dataset\.platform = /);
+    const css = read(`apps/${app}/src/styles.css`);
+    const at = css.indexOf('html[data-platform="linux"],');
+    assert.ok(at > css.indexOf('html[data-theme="void"] .app {'), "règles Linux après celles du thème void");
+    const block = css.slice(at);
+    assert.match(block, /html\[data-platform="linux"\] #root \{ background: var\(--paper\); \}/);
+    assert.match(block, /html\[data-platform="linux"\]:not\(\.window-max\) \.app \{ border-radius: 0; border-right: 0; \}/);
+    assert.match(block, /html\[data-platform="linux"\] \.void-frame \{ border-radius: 0; \}/);
+    // Aucun sélecteur de thème : la règle vaut pour void, clair et journal.
+    assert.doesNotMatch(block.split("\n").slice(0, 6).join("\n"), /data-theme/);
+  });
+}
+
 test("aucun format Linux autre que Flatpak dans les bundles Tauri", () => {
   for (const [app] of APPS) {
     const conf = JSON.parse(read(`apps/${app}/src-tauri/tauri.conf.json`)) as { bundle: { targets: string } };

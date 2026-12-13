@@ -8,6 +8,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import "./styles.css";
+import { squareWindowPlatform } from "@viewkit/core";
 import { inDesktop } from "./lib/desktop";
 import { externalUrl } from "./lib/links";
 import { isAndroid } from "./lib/platform";
@@ -27,6 +28,10 @@ if (inDesktop()) {
     void import("@tauri-apps/plugin-opener").then(({ openUrl }) => openUrl(url));
   });
 }
+
+// Fenêtre opaque sous Linux : cadre sans coins arrondis (voir styles.css).
+const squarePlatform = squareWindowPlatform(inDesktop());
+if (squarePlatform) document.documentElement.dataset.platform = squarePlatform;
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Racine introuvable");

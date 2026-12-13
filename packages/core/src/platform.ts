@@ -28,6 +28,17 @@ export function detectPlatform(userAgent: string = currentUserAgent()): Platform
   return "other";
 }
 
+/**
+ * Plateforme à poser en `data-platform` sur `<html>` quand la fenêtre a des bords droits.
+ * Sous Linux la fenêtre Tauri est opaque (tauri.linux.conf.json : WebKitGTK sans rendu
+ * DMABUF ne peint pas une fenêtre transparente), donc le cadre ne doit pas être arrondi.
+ * Windows et Android gardent leur fenêtre transparente aux coins arrondis ; la version web
+ * (`desktop` faux) n'est jamais marquée.
+ */
+export function squareWindowPlatform(desktop: boolean, userAgent: string = currentUserAgent()): "linux" | undefined {
+  return desktop && detectPlatform(userAgent) === "linux" ? "linux" : undefined;
+}
+
 export function updateChannelFor(platform: Platform): UpdateChannel {
   if (platform === "windows") return "github";
   if (platform === "linux") return "flatpak";

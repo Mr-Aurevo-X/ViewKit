@@ -70,7 +70,7 @@ path. Most of the network code (SSRF guards, capped reads, translation) stays in
 | CryptoView follows the shared `checkGithubUpdates` setting | If another Mr-Aurevo-X tool (Linux Command, the hubs) already wrote `"checkGithubUpdates": true` to `~/.config/Mr-Aurevo-X/user-settings.json`, CryptoView treats the check as on, since it is the same shared setting. That is the case on the test machine, where Linux Command writes the field as `true` by default. To confirm: keep the shared setting, or use a ViewKit-only key on Linux. |
 | No automatic update inside the app | Same as on Windows: nothing installs itself, Flatpak handles it. |
 | Window `shadow` has no effect on Linux | Tauri and GTK limitation. |
-| Opaque window on Linux (transparent on Windows) | Without the DMABUF renderer (the `Error 71` workaround), WebKitGTK paints almost nothing in a transparent window: only the wallpaper shows through. `src-tauri/tauri.linux.conf.json` sets `transparent: false` for Linux builds only. The rounded corners of the "void" theme therefore sit in a rectangular window. |
+| Opaque window on Linux (transparent on Windows) | Without the DMABUF renderer (the `Error 71` workaround), WebKitGTK paints almost nothing in a transparent window: only the wallpaper shows through. `src-tauri/tauri.linux.conf.json` sets `transparent: false` for Linux builds only. So on Linux only, `<html data-platform="linux">` (set at start-up by `squareWindowPlatform`) turns the frame square, edge to edge, in every theme; the thin theme border stays. |
 
 ## Windows and Android status
 
