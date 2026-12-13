@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+- **Linux** : première édition Linux, dans son propre dépôt `Mr-Aurevo-X/GamingView-Linux`. Flatpak sur le runtime GNOME 51, réglages et caches dans les dossiers XDG, vérification de version opt-in (désactivée par défaut) sur ce dépôt, fenêtre opaque au cadre rectangulaire, icône au style de la suite. Windows et Android ne changent pas.
+
 ## 0.8.0
 
 - **Licence** : GamingView devient un logiciel libre sous GPL-3.0-or-later. Le code source est public dans le dépôt ViewKit, et Réglages › Mentions légales y renvoie. Les versions 0.7.9 et antérieures restent sous PolyForm Noncommercial 1.0.0.

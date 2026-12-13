@@ -14,7 +14,7 @@ export function useUpdates(every: UpdateEvery): { phase: UpdatePhase; check: () 
   const [phase, setPhase] = useState<UpdatePhase>({ phase: "idle" });
 
   const check = useCallback(() => {
-    // Windows lit PluriView-Releases, Linux PluriView-Linux-Releases (opt-in : la
+    // Windows lit PluriView-Releases, Linux PluriView-Linux (opt-in : la
     // fréquence vaut « off » par défaut). L'APK Android se met à jour à la main.
     if (!inDesktop() || !checksReleases()) return;
     setPhase({ phase: "checking" });

@@ -770,11 +770,11 @@ async fn read_fear_greed(app: tauri::AppHandle, force: bool) -> Result<MarketFil
 }
 
 /// Dépôt lu par la vérification de version : installateurs Windows sur
-/// `CryptoView-Releases`, Flatpak sur `CryptoView-Linux-Releases` (opt-in sous Linux).
+/// `CryptoView-Releases`, Flatpak sur `CryptoView-Linux` (opt-in sous Linux).
 #[cfg(not(target_os = "linux"))]
 const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Releases";
 #[cfg(target_os = "linux")]
-const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Linux-Releases";
+const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Linux";
 const GITHUB_API_HOST: &str = "api.github.com";
 
 /// Réglage partagé par toutes les apps Mr-Aurevo-X : `%LOCALAPPDATA%` sous Windows,
@@ -1125,7 +1125,7 @@ mod tests {
     #[test]
     fn releases_repo_matches_the_platform() {
         #[cfg(target_os = "linux")]
-        assert_eq!(super::RELEASES_REPO, "Mr-Aurevo-X/CryptoView-Linux-Releases");
+        assert_eq!(super::RELEASES_REPO, "Mr-Aurevo-X/CryptoView-Linux");
         #[cfg(not(target_os = "linux"))]
         assert_eq!(super::RELEASES_REPO, "Mr-Aurevo-X/CryptoView-Releases");
         // Une page de l'autre plateforme n'est jamais proposée.

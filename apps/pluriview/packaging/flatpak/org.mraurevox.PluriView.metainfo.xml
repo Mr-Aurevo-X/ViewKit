@@ -25,6 +25,11 @@
     <color type="primary" scheme_preference="dark">#030304</color>
   </branding>
   <releases>
+    <release version="2.2.0" date="2026-12-13">
+      <description>
+        <p>First release of the Linux edition, in its own repository Mr-Aurevo-X/PluriView-Linux: Flatpak on GNOME 51, settings and caches in the XDG folders, opt-in update check against this repository, opaque window with a square frame, icon in the suite style.</p>
+      </description>
+    </release>
     <release version="2.1.0" date="2026-12-13"/>
   </releases>
 </component>

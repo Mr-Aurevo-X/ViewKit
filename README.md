@@ -22,14 +22,20 @@ Articles stay in their original language (French, Dutch, German, Luxembourgish, 
 
 #### Install on Linux (Flatpak)
 
-Flatpak is the only Linux format. Build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 51 runtime and SDK extensions are fetched from Flathub):
+Flatpak is the only Linux format. Download `org.mraurevox.PluriView-<version>.flatpak` from the releases of [Mr-Aurevo-X/PluriView-Linux](https://github.com/Mr-Aurevo-X/PluriView-Linux/releases/latest) (its SHA-256 is in the release notes) and install it:
+
+```bash
+flatpak install --user org.mraurevox.PluriView-<version>.flatpak
+```
+
+Or build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 51 runtime and SDK extensions are fetched from Flathub):
 
 ```bash
 packaging/build-flatpak.sh pluriview --install
 flatpak run org.mraurevox.PluriView
 ```
 
-Update with `flatpak update org.mraurevox.PluriView`. Uninstall, data included: `flatpak uninstall --delete-data org.mraurevox.PluriView`.
+Update by installing the newer bundle the same way (`flatpak install --user --reinstall <file>`). Uninstall, data included: `flatpak uninstall --delete-data org.mraurevox.PluriView`.
 
 ### CryptoView
 
@@ -43,14 +49,20 @@ A local crypto journal: news, prices, coin pages and market analyses. No price p
 
 #### Install on Linux (Flatpak)
 
-Flatpak is the only Linux format. Build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 51 runtime and SDK extensions are fetched from Flathub):
+Flatpak is the only Linux format. Download `org.mraurevox.CryptoView-<version>.flatpak` from the releases of [Mr-Aurevo-X/CryptoView-Linux](https://github.com/Mr-Aurevo-X/CryptoView-Linux/releases/latest) (its SHA-256 is in the release notes) and install it:
+
+```bash
+flatpak install --user org.mraurevox.CryptoView-<version>.flatpak
+```
+
+Or build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 51 runtime and SDK extensions are fetched from Flathub):
 
 ```bash
 packaging/build-flatpak.sh cryptoview --install
 flatpak run org.mraurevox.CryptoView
 ```
 
-Update with `flatpak update org.mraurevox.CryptoView`. Uninstall, data included: `flatpak uninstall --delete-data org.mraurevox.CryptoView`.
+Update by installing the newer bundle the same way (`flatpak install --user --reinstall <file>`). Uninstall, data included: `flatpak uninstall --delete-data org.mraurevox.CryptoView`.
 
 ### GamingView
 
@@ -64,21 +76,27 @@ The wire contract is described in [`apps/gamingview/schema/wire.schema.json`](ap
 
 #### Install on Linux (Flatpak)
 
-Flatpak is the only Linux format. Build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 51 runtime and SDK extensions are fetched from Flathub):
+Flatpak is the only Linux format. Download `org.mraurevox.GamingView-<version>.flatpak` from the releases of [Mr-Aurevo-X/GamingView-Linux](https://github.com/Mr-Aurevo-X/GamingView-Linux/releases/latest) (its SHA-256 is in the release notes) and install it:
+
+```bash
+flatpak install --user org.mraurevox.GamingView-<version>.flatpak
+```
+
+Or build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 51 runtime and SDK extensions are fetched from Flathub):
 
 ```bash
 packaging/build-flatpak.sh gamingview --install
 flatpak run org.mraurevox.GamingView
 ```
 
-Update with `flatpak update org.mraurevox.GamingView`. Uninstall, data included: `flatpak uninstall --delete-data org.mraurevox.GamingView`.
+Update by installing the newer bundle the same way (`flatpak install --user --reinstall <file>`). Uninstall, data included: `flatpak uninstall --delete-data org.mraurevox.GamingView`.
 
 ### Shared behaviour
 
 - Follows, read stories and the theme stay in the window (`localStorage`). Feeds, quotes and translations are cached in the app's local data folder. On Linux these are the XDG folders (`~/.local/share`, `~/.cache`), inside `~/.var/app/<app-id>/` for the Flatpak. Nothing is sent to a Mr-Aurevo-X server: there is none.
 - While the window is open, feeds are read again every ten minutes and when the window regains focus. New stories are announced by a *Show* banner, so the list never moves while you read.
 - Network access goes through the Rust side, to public HTTPS hosts only, with a closed list for market, translation and update hosts. Details in each app's `PRIVACY.md` and `SECURITY.md`.
-- Update check: each app reads its latest public release and shows a banner with a link. Nothing is downloaded or installed by itself. On Linux the check is off by default and reads `<App>-Linux-Releases`; Flatpak installs the updates.
+- Update check: each app reads its latest public release and shows a banner with a link. Nothing is downloaded or installed by itself. On Linux the check is off by default and reads `<App>-Linux`; Flatpak installs the updates.
 - No account, no telemetry, no written summaries, no full article text.
 
 ## Download
@@ -106,7 +124,7 @@ packaging/build-flatpak.sh pluriview --install
 flatpak run org.mraurevox.PluriView
 ```
 
-Updates come through Flatpak. The in-app version check reads `<App>-Linux-Releases` and is off by default. Platform details, data folders and parity notes are in [`PORTING.md`](PORTING.md).
+Updates come through Flatpak. The in-app version check reads `<App>-Linux` and is off by default. Platform details, data folders and parity notes are in [`PORTING.md`](PORTING.md).
 
 ## Privacy
 

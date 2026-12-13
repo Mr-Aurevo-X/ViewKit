@@ -9,7 +9,7 @@
 export type Platform = "windows" | "linux" | "android" | "macos" | "other";
 
 /** « github » : installateur Windows sur `<App>-Releases`. « flatpak » : Flatpak
- * (`flatpak update`), numéro de version lisible sur `<App>-Linux-Releases` si
+ * (`flatpak update`), numéro de version lisible sur `<App>-Linux` si
  * l'utilisateur l'active. « manual » : APK installé à la main (Android) ou autre. */
 export type UpdateChannel = "github" | "flatpak" | "manual";
 
@@ -46,7 +46,7 @@ export function updateChannelFor(platform: Platform): UpdateChannel {
 }
 
 /** Vrai là où l'app peut lire le numéro de la dernière release : Windows, et Linux
- * (dépôt `*-Linux-Releases`, opt-in). Jamais sur Android (APK à la main). */
+ * (dépôt `<App>-Linux`, opt-in). Jamais sur Android (APK à la main). */
 export function canCheckReleases(platform: Platform = detectPlatform()): boolean {
   return updateChannelFor(platform) !== "manual";
 }
@@ -59,5 +59,5 @@ export function checksUpdatesByDefault(platform: Platform = detectPlatform()): b
 
 /** Dépôt GitHub des publications de l'app pour la plateforme (« Owner/Repo »). */
 export function releasesRepo(owner: string, app: string, platform: Platform = detectPlatform()): string {
-  return updateChannelFor(platform) === "flatpak" ? `${owner}/${app}-Linux-Releases` : `${owner}/${app}-Releases`;
+  return updateChannelFor(platform) === "flatpak" ? `${owner}/${app}-Linux` : `${owner}/${app}-Releases`;
 }

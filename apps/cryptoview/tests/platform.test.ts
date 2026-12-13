@@ -23,7 +23,7 @@ test("sous Linux la case part décochée et l'aide parle de Flatpak", () => {
 
 test("le backend lit le dépôt de releases de la plateforme, opt-in sous Linux", () => {
   const rust = read("src-tauri/src/lib.rs");
-  assert.match(rust, /#\[cfg\(target_os = "linux"\)\]\nconst RELEASES_REPO: &str = "Mr-Aurevo-X\/CryptoView-Linux-Releases";/);
+  assert.match(rust, /#\[cfg\(target_os = "linux"\)\]\nconst RELEASES_REPO: &str = "Mr-Aurevo-X\/CryptoView-Linux";/);
   assert.match(rust, /#\[cfg\(not\(target_os = "linux"\)\)\]\nconst RELEASES_REPO: &str = "Mr-Aurevo-X\/CryptoView-Releases";/);
   assert.match(rust, /viewkit_platform::check_updates_enabled\(/);
 });

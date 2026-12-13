@@ -35,7 +35,7 @@ CryptoView is a reader: it needs the network. Every request goes straight from y
 | Coin logos | Images shown in the lists and coin pages | `coin-images.coingecko.com`, `assets.coingecko.com` |
 | Fear & Greed index | Markets tab | `api.alternative.me` |
 | Translation | A headline or excerpt in another language: **that text leaves this PC** | `api.mymemory.translated.net` |
-| Release notice | Reads the latest release of the public `Mr-Aurevo-X/CryptoView-Releases` repository. Nothing is downloaded. Can be turned off in Settings On Linux it reads `Mr-Aurevo-X/CryptoView-Linux-Releases` instead, only once you turn it on or press the check button (off by default); Flatpak installs the updates. | `api.github.com` |
+| Release notice | Reads the latest release of the public `Mr-Aurevo-X/CryptoView-Releases` repository. Nothing is downloaded. Can be turned off in Settings On Linux it reads `Mr-Aurevo-X/CryptoView-Linux` instead, only once you turn it on or press the check button (off by default); Flatpak installs the updates. | `api.github.com` |
 | Article and release links | Opened in your browser only when **you** click | That site, under its own privacy policy |
 
 Translated, the operator of MyMemory, may keep the text sent for translation under its own terms: do not translate anything private. Translation is limited by MyMemory to a few thousand characters a day per IP address.

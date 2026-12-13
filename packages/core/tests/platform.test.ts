@@ -45,7 +45,7 @@ test("sous Linux la vérification est opt-in", () => {
 
 test("chaque plateforme lit son propre dépôt de releases", () => {
   assert.equal(releasesRepo("Mr-Aurevo-X", "PluriView", "windows"), "Mr-Aurevo-X/PluriView-Releases");
-  assert.equal(releasesRepo("Mr-Aurevo-X", "PluriView", "linux"), "Mr-Aurevo-X/PluriView-Linux-Releases");
+  assert.equal(releasesRepo("Mr-Aurevo-X", "PluriView", "linux"), "Mr-Aurevo-X/PluriView-Linux");
   assert.equal(releasesRepo("Mr-Aurevo-X", "GamingView", "other"), "Mr-Aurevo-X/GamingView-Releases");
 });
 

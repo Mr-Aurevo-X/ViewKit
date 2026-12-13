@@ -20,7 +20,7 @@ finish-args:
   # pas une permission.
   - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
   # Lecteur de flux : lit les flux RSS et API publics déclarés dans l'app
-  # (et, si l'utilisateur l'active, le numéro de version sur PluriView-Linux-Releases).
+  # (et, si l'utilisateur l'active, le numéro de version sur PluriView-Linux).
   - --share=network
   # Réglage partagé des apps Mr-Aurevo-X : ~/.config/Mr-Aurevo-X/user-settings.json.
   - --filesystem=xdg-config/Mr-Aurevo-X:create

@@ -16,9 +16,9 @@ test("fréquence par défaut : quotidienne hors Linux, désactivée sous Linux (
   assert.match(read("src/lib/settings.ts"), /updateEvery: defaultUpdateEvery\(\),/);
 });
 
-test("Linux lit GamingView-Linux-Releases, jamais un installateur Windows", () => {
-  assert.equal(releasesRepo("Mr-Aurevo-X", "GamingView", "linux"), "Mr-Aurevo-X/GamingView-Linux-Releases");
+test("Linux lit GamingView-Linux, jamais un installateur Windows", () => {
+  assert.equal(releasesRepo("Mr-Aurevo-X", "GamingView", "linux"), "Mr-Aurevo-X/GamingView-Linux");
   const rust = read("src-tauri/src/lib.rs");
-  assert.match(rust, /#\[cfg\(target_os = "linux"\)\]\nconst UPDATE_URL: &str =\n\s+"https:\/\/github\.com\/Mr-Aurevo-X\/GamingView-Linux-Releases\/releases\/latest\/download\/latest\.json";/);
+  assert.match(rust, /#\[cfg\(target_os = "linux"\)\]\nconst UPDATE_URL: &str =\n\s+"https:\/\/github\.com\/Mr-Aurevo-X\/GamingView-Linux\/releases\/latest\/download\/latest\.json";/);
   assert.match(read("src/components/reader-panels.tsx"), /onLinux\(\) \? "updateFlatpak" : "updateHint"/);
 });

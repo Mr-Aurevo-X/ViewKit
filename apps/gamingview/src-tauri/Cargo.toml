@@ -1,6 +1,6 @@
 [package]
 name = "gamingview"
-version = "0.8.0"
+version = "0.9.0"
 description = "GamingView, journal local des jeux vidéo, de l'IA, de l'informatique et du matériel"
 authors = ["Mr-Aurevo-X"]
 license = "GPL-3.0-or-later"

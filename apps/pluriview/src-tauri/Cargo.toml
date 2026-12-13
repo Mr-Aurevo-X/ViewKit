@@ -1,6 +1,6 @@
 [package]
 name = "pluriview"
-version = "2.1.0"
+version = "2.2.0"
 description = "PluriView, journal local de la Belgique, de la France, du Luxembourg, de l'Europe et du monde"
 authors = ["Mr-Aurevo-X"]
 license = "GPL-3.0-or-later"

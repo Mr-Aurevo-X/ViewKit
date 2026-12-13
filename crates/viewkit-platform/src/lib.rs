@@ -7,7 +7,7 @@
 //!
 //! - la plateforme de compilation ([`Os`], [`CURRENT_OS`]) ;
 //! - le canal de mise à jour ([`UpdateChannel`]) : release GitHub sous Windows,
-//!   Flatpak sous Linux (vérification opt-in sur `*-Linux-Releases`), APK
+//!   Flatpak sous Linux (vérification opt-in sur `<App>-Linux`), APK
 //!   installé à la main sous Android ;
 //! - le dossier du réglage partagé par les apps Mr-Aurevo-X
 //!   (`Mr-Aurevo-X/user-settings.json`) : `%LOCALAPPDATA%` sous Windows,
@@ -58,7 +58,7 @@ pub enum UpdateChannel {
     GithubRelease,
     /// Flatpak : `flatpak update` ou la logithèque installent la nouvelle version.
     /// L'app peut, si l'utilisateur l'active (désactivé par défaut), lire le numéro
-    /// de la dernière version sur le dépôt `*-Linux-Releases`.
+    /// de la dernière version sur le dépôt `<App>-Linux`.
     Flatpak,
     /// APK Android installé à la main, ou plateforme non publiée : rien à vérifier.
     Manual,

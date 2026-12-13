@@ -6,7 +6,7 @@
 
 import { checksUpdatesByDefault, releasesRepo } from "@viewkit/core";
 
-// Installateurs Windows sur PluriView-Releases ; Flatpak sur PluriView-Linux-Releases
+// Installateurs Windows sur PluriView-Releases ; Flatpak sur PluriView-Linux
 // (sous Linux, la vérification est opt-in et le bouton n'ouvre que la page de release).
 const REPO = releasesRepo("Mr-Aurevo-X", "PluriView");
 const RELEASES_REPO = `https://github.com/${REPO}`;

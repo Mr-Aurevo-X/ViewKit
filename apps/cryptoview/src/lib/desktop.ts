@@ -81,7 +81,7 @@ export type UpdateInfo = {
 };
 
 /** Lecture seule de la dernière release publique (CryptoView-Releases sous Windows,
- * CryptoView-Linux-Releases sous Linux). Rien n'est téléchargé. */
+ * CryptoView-Linux sous Linux). Rien n'est téléchargé. */
 export async function checkUpdate(force: boolean): Promise<UpdateInfo | null> {
   if (!inDesktop()) return null;
   const { invoke } = await import("@tauri-apps/api/core");

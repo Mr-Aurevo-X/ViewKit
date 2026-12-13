@@ -26,13 +26,13 @@ const MAX_TRANSLATE_BATCH: usize = 16;
 const MAX_TRANSLATE_CHARS: usize = 420;
 const MAX_TRANSLATION_CACHE: usize = 1500;
 /// Manifeste de la dernière publication : installateurs Windows sur `PluriView-Releases`,
-/// Flatpak sur `PluriView-Linux-Releases` (vérification opt-in sous Linux).
+/// Flatpak sur `PluriView-Linux` (vérification opt-in sous Linux).
 #[cfg(not(target_os = "linux"))]
 const UPDATE_URL: &str =
     "https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/latest/download/latest.json";
 #[cfg(target_os = "linux")]
 const UPDATE_URL: &str =
-    "https://github.com/Mr-Aurevo-X/PluriView-Linux-Releases/releases/latest/download/latest.json";
+    "https://github.com/Mr-Aurevo-X/PluriView-Linux/releases/latest/download/latest.json";
 const UPDATE_HOSTS: [&str; 3] = [
     "github.com",
     "release-assets.githubusercontent.com",
@@ -843,7 +843,7 @@ mod tests {
     #[test]
     fn update_manifest_matches_the_platform() {
         #[cfg(target_os = "linux")]
-        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/PluriView-Linux-Releases/"));
+        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/PluriView-Linux/"));
         #[cfg(not(target_os = "linux"))]
         assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/PluriView-Releases/"));
         assert!(!super::UPDATE_URL.ends_with(".exe"));

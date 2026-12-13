@@ -41,13 +41,13 @@ const HISTORY_PATHS: [&str; 4] = [
 const MAX_HISTORY_BODY: usize = 2_000_000;
 const MAX_HISTORY_CACHE: usize = 8_000_000;
 /// Manifeste de la dernière publication : installateurs Windows sur `GamingView-Releases`,
-/// Flatpak sur `GamingView-Linux-Releases` (vérification opt-in sous Linux).
+/// Flatpak sur `GamingView-Linux` (vérification opt-in sous Linux).
 #[cfg(not(target_os = "linux"))]
 const UPDATE_URL: &str =
     "https://github.com/Mr-Aurevo-X/GamingView-Releases/releases/latest/download/latest.json";
 #[cfg(target_os = "linux")]
 const UPDATE_URL: &str =
-    "https://github.com/Mr-Aurevo-X/GamingView-Linux-Releases/releases/latest/download/latest.json";
+    "https://github.com/Mr-Aurevo-X/GamingView-Linux/releases/latest/download/latest.json";
 const UPDATE_HOSTS: [&str; 3] = [
     "github.com",
     "release-assets.githubusercontent.com",
@@ -1354,7 +1354,7 @@ mod tests {
     #[test]
     fn update_manifest_matches_the_platform() {
         #[cfg(target_os = "linux")]
-        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/GamingView-Linux-Releases/"));
+        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/GamingView-Linux/"));
         #[cfg(not(target_os = "linux"))]
         assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/GamingView-Releases/"));
         assert!(!super::UPDATE_URL.ends_with(".exe"));

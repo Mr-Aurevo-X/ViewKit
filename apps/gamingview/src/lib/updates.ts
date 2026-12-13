@@ -6,7 +6,7 @@
 
 import { checksUpdatesByDefault, releasesRepo } from "@viewkit/core";
 
-// Installateurs Windows sur GamingView-Releases ; Flatpak sur GamingView-Linux-Releases
+// Installateurs Windows sur GamingView-Releases ; Flatpak sur GamingView-Linux
 // (sous Linux, la vérification est opt-in et le bouton n'ouvre que la page de release).
 const REPO = releasesRepo("Mr-Aurevo-X", "GamingView");
 const RELEASES_REPO = `https://github.com/${REPO}`;
