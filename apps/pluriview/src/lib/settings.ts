@@ -6,7 +6,7 @@
 
 import { FEEDS, MAX_CUSTOM_FEEDS, isCustomFeed } from "./feeds";
 import type { DeskId, FeedLanguage, ReaderSettings, ThemeId, UiLang, ViewId } from "./types";
-import { UPDATE_EVERY, type UpdateEvery } from "./updates";
+import { UPDATE_EVERY, defaultUpdateEvery, type UpdateEvery } from "./updates";
 
 export const STORAGE_KEY = "pluriview.v1";
 
@@ -28,7 +28,7 @@ export const DEFAULT_SETTINGS: ReaderSettings = {
   languages: ["fr", "nl", "de", "en", "lb"],
   follows: [],
   read: [],
-  updateEvery: "24",
+  updateEvery: defaultUpdateEvery(),
   disabledFeeds: [],
   customFeeds: [],
 };
@@ -72,7 +72,7 @@ export function loadSettings(raw: string | null): ReaderSettings {
       languages: languages.length > 0 ? languages : DEFAULT_SETTINGS.languages,
       follows: follows.slice(0, 200),
       read,
-      updateEvery: UPDATE_EVERY.includes(parsed.updateEvery as UpdateEvery) ? (parsed.updateEvery as UpdateEvery) : "24",
+      updateEvery: UPDATE_EVERY.includes(parsed.updateEvery as UpdateEvery) ? (parsed.updateEvery as UpdateEvery) : defaultUpdateEvery(),
       disabledFeeds,
       customFeeds,
     };

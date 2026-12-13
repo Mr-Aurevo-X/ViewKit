@@ -21,7 +21,7 @@
     "tauri": "tauri",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --import ./tests/register.mjs --test tests/reader.test.ts tests/i18n.test.ts tests/prices.test.ts tests/boards.test.ts tests/history.test.ts tests/edition.test.ts tests/updates.test.ts tests/ci.test.ts tests/sources.test.ts",
+    "test": "node --experimental-strip-types --import ./tests/register.mjs --test tests/reader.test.ts tests/i18n.test.ts tests/prices.test.ts tests/boards.test.ts tests/history.test.ts tests/edition.test.ts tests/updates.test.ts tests/ci.test.ts tests/sources.test.ts tests/platform.test.ts",
     "check": "npm run typecheck && npm run lint && npm test",
     "release": "node scripts/publish-release.mjs --preflight && npm run installer && node scripts/release-manifest.mjs && node scripts/publish-release.mjs"
   },

@@ -24,3 +24,7 @@ apps/*/src-tauri/gen/android/gradle/wrapper/gradle-wrapper.jar
 # Agent instructions: kept locally, not published
 AGENTS.md
 apps/*/AGENTS.md
+
+# Crates communs : verrou propre à chaque app
+crates/*/Cargo.lock
+crates/*/target/

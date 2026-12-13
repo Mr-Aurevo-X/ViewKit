@@ -4,6 +4,8 @@
  * Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
  */
 
+import { detectPlatform } from "@viewkit/core";
+
 export type FeedResponse = {
   url: string;
   status: number | null;
@@ -18,7 +20,12 @@ export function inDesktop(): boolean {
 
 /** Vrai dans l'app Android : pas de fenêtre à piloter, l'écran entier est à l'app. */
 export function onMobile(): boolean {
-  return inDesktop() && typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
+  return inDesktop() && detectPlatform() === "android";
+}
+
+/** Vrai dans l'app Linux (WebKitGTK) : la mise à jour s'installe par Flatpak. */
+export function onLinux(): boolean {
+  return inDesktop() && detectPlatform() === "linux";
 }
 
 export async function fetchFeeds(urls: string[]): Promise<FeedResponse[]> {

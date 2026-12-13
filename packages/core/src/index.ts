@@ -67,3 +67,5 @@ export type {
   WirePayload,
   WirePayloadOf,
 } from "./types.ts";
+export { canCheckReleases, checksUpdatesByDefault, detectPlatform, releasesRepo, updateChannelFor } from "./platform.ts";
+export type { Platform, UpdateChannel } from "./platform.ts";

@@ -40,8 +40,14 @@ const HISTORY_PATHS: [&str; 4] = [
 ];
 const MAX_HISTORY_BODY: usize = 2_000_000;
 const MAX_HISTORY_CACHE: usize = 8_000_000;
+/// Manifeste de la dernière publication : installateurs Windows sur `GamingView-Releases`,
+/// Flatpak sur `GamingView-Linux-Releases` (vérification opt-in sous Linux).
+#[cfg(not(target_os = "linux"))]
 const UPDATE_URL: &str =
     "https://github.com/Mr-Aurevo-X/GamingView-Releases/releases/latest/download/latest.json";
+#[cfg(target_os = "linux")]
+const UPDATE_URL: &str =
+    "https://github.com/Mr-Aurevo-X/GamingView-Linux-Releases/releases/latest/download/latest.json";
 const UPDATE_HOSTS: [&str; 3] = [
     "github.com",
     "release-assets.githubusercontent.com",
@@ -297,11 +303,18 @@ async fn pull(http: &reqwest::Client, raw: &str) -> FeedBody {
     }
 }
 
-fn cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let directory = app
+/// Dossier des caches : `$XDG_CACHE_HOME/<identifiant>` sous Linux, le dossier de
+/// données de l'app sous Windows et Android (inchangé). Voir `viewkit-platform`.
+fn cache_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let data = app
         .path()
         .app_data_dir()
         .map_err(|_| "Dossier local introuvable".to_string())?;
+    Ok(viewkit_platform::cache_root(data, app.path().app_cache_dir().ok()))
+}
+
+fn cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let directory = cache_dir(app)?;
     std::fs::create_dir_all(&directory).map_err(|_| "Dossier local inaccessible".to_string())?;
     Ok(directory.join("wire-cache.json"))
 }
@@ -415,10 +428,7 @@ fn status_ok(value: &Option<serde_json::Value>) -> bool {
 }
 
 fn translation_cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let directory = app
-        .path()
-        .app_data_dir()
-        .map_err(|_| "Dossier local introuvable".to_string())?;
+    let directory = cache_dir(app)?;
     std::fs::create_dir_all(&directory).map_err(|_| "Dossier local inaccessible".to_string())?;
     Ok(directory.join("translations.json"))
 }
@@ -530,10 +540,7 @@ fn unix_now() -> u64 {
 }
 
 fn price_cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let directory = app
-        .path()
-        .app_data_dir()
-        .map_err(|_| "Dossier local introuvable".to_string())?;
+    let directory = cache_dir(app)?;
     std::fs::create_dir_all(&directory).map_err(|_| "Dossier local inaccessible".to_string())?;
     Ok(directory.join("prices-cache.json"))
 }
@@ -757,10 +764,7 @@ fn absorb_models(body: &str, source: &str, rows: &mut HashMap<String, HashMap<St
 }
 
 fn model_cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let directory = app
-        .path()
-        .app_data_dir()
-        .map_err(|_| "Dossier local introuvable".to_string())?;
+    let directory = cache_dir(app)?;
     std::fs::create_dir_all(&directory).map_err(|_| "Dossier local inaccessible".to_string())?;
     Ok(directory.join("model-prices-v2.json"))
 }
@@ -927,10 +931,7 @@ fn history_url_ok(url: &Url) -> bool {
 }
 
 fn history_cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let directory = app
-        .path()
-        .app_data_dir()
-        .map_err(|_| "Dossier local introuvable".to_string())?;
+    let directory = cache_dir(app)?;
     std::fs::create_dir_all(&directory).map_err(|_| "Dossier local inaccessible".to_string())?;
     Ok(directory.join("price-history.json"))
 }
@@ -1065,8 +1066,12 @@ fn update_url_ok(url: &Url) -> bool {
             .is_some_and(|host| UPDATE_HOSTS.contains(&host))
 }
 
+const CHANNEL: &str = viewkit_platform::update_channel(viewkit_platform::CURRENT_OS).as_str();
+
 #[derive(Serialize)]
 struct UpdateCheck {
+    /// « github » (Windows), « flatpak » (Linux) ou « manual » (Android).
+    channel: &'static str,
     status: Option<u16>,
     body: Option<String>,
 }
@@ -1075,6 +1080,7 @@ struct UpdateCheck {
 #[tauri::command]
 async fn check_update() -> UpdateCheck {
     let failed = UpdateCheck {
+        channel: CHANNEL,
         status: None,
         body: None,
     };
@@ -1109,6 +1115,7 @@ async fn check_update() -> UpdateCheck {
     }
     if !response.status().is_success() {
         return UpdateCheck {
+            channel: CHANNEL,
             status: Some(status),
             body: None,
         };
@@ -1117,6 +1124,7 @@ async fn check_update() -> UpdateCheck {
         return failed;
     };
     UpdateCheck {
+        channel: CHANNEL,
         status: Some(status),
         body: String::from_utf8(bytes).ok(),
     }
@@ -1341,5 +1349,15 @@ mod tests {
         assert!(!update_url_ok(
             &Url::parse("https://user:pass@github.com/latest.json").unwrap()
         ));
+    }
+
+    #[test]
+    fn update_manifest_matches_the_platform() {
+        #[cfg(target_os = "linux")]
+        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/GamingView-Linux-Releases/"));
+        #[cfg(not(target_os = "linux"))]
+        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/GamingView-Releases/"));
+        assert!(!super::UPDATE_URL.ends_with(".exe"));
+        assert_eq!(super::CHANNEL, if cfg!(target_os = "linux") { "flatpak" } else if cfg!(target_os = "android") { "manual" } else { "github" });
     }
 }

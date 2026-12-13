@@ -4,7 +4,13 @@
  * Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
  */
 
-const RELEASES_REPO = "https://github.com/Mr-Aurevo-X/GamingView-Releases";
+import { checksUpdatesByDefault, releasesRepo } from "@viewkit/core";
+
+// Installateurs Windows sur GamingView-Releases ; Flatpak sur GamingView-Linux-Releases
+// (sous Linux, la vérification est opt-in et le bouton n'ouvre que la page de release).
+const REPO = releasesRepo("Mr-Aurevo-X", "GamingView");
+const RELEASES_REPO = `https://github.com/${REPO}`;
+const DOWNLOAD_PATH = new RegExp(`^/${REPO}/releases/download/(v?\\d+\\.\\d+\\.\\d+)/[^/]+$`);
 export const RELEASES_PAGE = `${RELEASES_REPO}/releases/latest`;
 
 export type UpdateManifest = {
@@ -24,6 +30,12 @@ export type UpdatePhase =
 export type UpdateEvery = "off" | "start" | "6" | "12" | "24";
 
 export const UPDATE_EVERY: UpdateEvery[] = ["off", "start", "6", "12", "24"];
+
+/** Fréquence par défaut : chaque jour sous Windows (comme avant), désactivée sous
+ * Linux, où la vérification est opt-in (le Flatpak se met à jour par `flatpak update`). */
+export function defaultUpdateEvery(): UpdateEvery {
+  return checksUpdatesByDefault() ? "24" : "off";
+}
 
 export function parseUpdateManifest(body: string): UpdateManifest | null {
   try {
@@ -60,7 +72,7 @@ export function releasePageUrl(downloadUrl: string | null): string {
     return RELEASES_PAGE;
   }
   // Seul le dépôt de releases de GamingView est accepté, avec un tag de version simple.
-  const match = url.pathname.match(/^\/Mr-Aurevo-X\/GamingView-Releases\/releases\/download\/(v?\d+\.\d+\.\d+)\/[^/]+$/);
+  const match = url.pathname.match(DOWNLOAD_PATH);
   if (url.protocol === "https:" && url.hostname === "github.com" && match) {
     return `${RELEASES_REPO}/releases/tag/${match[1]}`;
   }

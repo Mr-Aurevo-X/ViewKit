@@ -7,15 +7,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { APP_VERSION } from "./appVersion";
 import { checkUpdate, inDesktop } from "./desktop";
-import { isAndroid } from "./platform";
+import { checksReleases } from "./platform";
 import { decideUpdate, everyMs, type UpdateEvery, type UpdatePhase } from "./updates";
 
 export function useUpdates(every: UpdateEvery): { phase: UpdatePhase; check: () => void } {
   const [phase, setPhase] = useState<UpdatePhase>({ phase: "idle" });
 
   const check = useCallback(() => {
-    // Les releases publiques sont pour Windows : l'APK Android se met à jour à la main.
-    if (!inDesktop() || isAndroid()) return;
+    // Windows lit PluriView-Releases, Linux PluriView-Linux-Releases (opt-in : la
+    // fréquence vaut « off » par défaut). L'APK Android se met à jour à la main.
+    if (!inDesktop() || !checksReleases()) return;
     setPhase({ phase: "checking" });
     void checkUpdate()
       .then((response) => setPhase(decideUpdate(APP_VERSION, response)))

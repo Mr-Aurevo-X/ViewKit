@@ -286,11 +286,18 @@ async fn pull(http: &reqwest::Client, raw: &str) -> FeedBody {
     }
 }
 
-fn cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let directory = app
+/// Dossier des caches : `$XDG_CACHE_HOME/<identifiant>` sous Linux, le dossier de
+/// données de l'app sous Windows et Android (inchangé). Voir `viewkit-platform`.
+fn cache_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let data = app
         .path()
         .app_data_dir()
         .map_err(|_| "Dossier local introuvable".to_string())?;
+    Ok(viewkit_platform::cache_root(data, app.path().app_cache_dir().ok()))
+}
+
+fn cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let directory = cache_dir(app)?;
     std::fs::create_dir_all(&directory).map_err(|_| "Dossier local inaccessible".to_string())?;
     Ok(directory.join("wire-cache.json"))
 }
@@ -404,10 +411,7 @@ fn status_ok(value: &Option<serde_json::Value>) -> bool {
 }
 
 fn translation_cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let directory = app
-        .path()
-        .app_data_dir()
-        .map_err(|_| "Dossier local introuvable".to_string())?;
+    let directory = cache_dir(app)?;
     std::fs::create_dir_all(&directory).map_err(|_| "Dossier local inaccessible".to_string())?;
     Ok(directory.join("translations.json"))
 }
@@ -564,10 +568,7 @@ fn market_url_ok(url: &Url) -> bool {
 }
 
 fn market_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let directory = app
-        .path()
-        .app_data_dir()
-        .map_err(|_| "Dossier local introuvable".to_string())?
+    let directory = cache_dir(app)?
         .join("market");
     std::fs::create_dir_all(&directory).map_err(|_| "Dossier local inaccessible".to_string())?;
     Ok(directory)
@@ -768,42 +769,25 @@ async fn read_fear_greed(app: tauri::AppHandle, force: bool) -> Result<MarketFil
     market_read(&app, "fear-greed.json", &url, FNG_FRESH_SECS, force).await
 }
 
+/// Dépôt lu par la vérification de version : installateurs Windows sur
+/// `CryptoView-Releases`, Flatpak sur `CryptoView-Linux-Releases` (opt-in sous Linux).
+#[cfg(not(target_os = "linux"))]
 const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Releases";
+#[cfg(target_os = "linux")]
+const RELEASES_REPO: &str = "Mr-Aurevo-X/CryptoView-Linux-Releases";
 const GITHUB_API_HOST: &str = "api.github.com";
 
-/// Réglage partagé par toutes les apps Mr-Aurevo-X.
-/// Sans LOCALAPPDATA (Android), le réglage reste dans le dossier privé de l'app.
+/// Réglage partagé par toutes les apps Mr-Aurevo-X : `%LOCALAPPDATA%` sous Windows,
+/// `$XDG_CONFIG_HOME` sous Linux (voir `viewkit-platform`). Sans dossier commun
+/// (Android), le réglage reste dans le dossier privé de l'app.
 static SUITE_FALLBACK: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
 
 fn suite_settings_path() -> Option<PathBuf> {
-    match std::env::var_os("LOCALAPPDATA") {
-        Some(base) => Some(
-            PathBuf::from(base)
-                .join("Mr-Aurevo-X")
-                .join("user-settings.json"),
-        ),
-        None => SUITE_FALLBACK.get().cloned(),
-    }
-}
-
-/// `None` si le fichier existe mais ne se lit pas : il ne faut alors rien y écrire.
-fn read_suite_settings() -> Option<serde_json::Map<String, serde_json::Value>> {
-    let path = suite_settings_path()?;
-    if !path.is_file() {
-        return Some(serde_json::Map::new());
-    }
-    let raw = std::fs::read_to_string(&path).ok()?;
-    match serde_json::from_str::<serde_json::Value>(raw.trim_start_matches('\u{feff}')).ok()? {
-        serde_json::Value::Object(map) => Some(map),
-        _ => None,
-    }
+    viewkit_platform::suite_settings_path(SUITE_FALLBACK.get().map(PathBuf::as_path))
 }
 
 fn update_check_enabled() -> bool {
-    read_suite_settings()
-        .and_then(|map| map.get("checkGithubUpdates").cloned())
-        .map(|value| value.as_bool().unwrap_or(true))
-        .unwrap_or(true)
+    viewkit_platform::check_updates_enabled(suite_settings_path().as_deref())
 }
 
 fn version_parts(raw: &str) -> Vec<u64> {
@@ -845,6 +829,8 @@ fn release_url_ok(raw: &str) -> bool {
 
 #[derive(Serialize)]
 struct UpdateInfo {
+    /// « github » (Windows), « flatpak » (Linux) ou « manual » (Android).
+    channel: &'static str,
     enabled: bool,
     current: String,
     latest: Option<String>,
@@ -858,6 +844,7 @@ async fn check_update(force: bool) -> UpdateInfo {
     let current = env!("CARGO_PKG_VERSION").to_string();
     let enabled = update_check_enabled();
     let mut info = UpdateInfo {
+        channel: viewkit_platform::update_channel(viewkit_platform::CURRENT_OS).as_str(),
         enabled,
         current: current.clone(),
         latest: None,
@@ -865,6 +852,7 @@ async fn check_update(force: bool) -> UpdateInfo {
         url: None,
         error: None,
     };
+    // Sous Linux la vérification est opt-in (désactivée par défaut, voir viewkit-platform).
     if !enabled && !force {
         return info;
     }
@@ -930,23 +918,11 @@ async fn check_update(force: bool) -> UpdateInfo {
 #[tauri::command]
 fn set_update_check(enabled: bool) -> Result<bool, String> {
     let path = suite_settings_path().ok_or_else(|| "Dossier local introuvable".to_string())?;
-    let mut map = read_suite_settings()
-        .ok_or_else(|| "user-settings.json illisible, non modifié".to_string())?;
-    map.insert(
-        "checkGithubUpdates".to_string(),
+    viewkit_platform::write_suite_setting(
+        &path,
+        viewkit_platform::CHECK_UPDATES_KEY,
         serde_json::Value::Bool(enabled),
-    );
-    if let Some(parent) = path.parent() {
-        std::fs::create_dir_all(parent).map_err(|_| "Dossier local inaccessible".to_string())?;
-    }
-    let raw = serde_json::to_string_pretty(&serde_json::Value::Object(map))
-        .map_err(|_| "Écriture impossible".to_string())?;
-    let tmp = path.with_extension(format!("json.{}.tmp", std::process::id()));
-    std::fs::write(&tmp, format!("{raw}\n")).map_err(|_| "Écriture impossible".to_string())?;
-    std::fs::rename(&tmp, &path).map_err(|_| {
-        let _ = std::fs::remove_file(&tmp);
-        "Écriture impossible".to_string()
-    })?;
+    )?;
     Ok(enabled)
 }
 
@@ -1092,9 +1068,10 @@ mod tests {
 
     #[test]
     fn release_page_stays_in_the_releases_repo() {
-        assert!(super::release_url_ok(
-            "https://github.com/Mr-Aurevo-X/CryptoView-Releases/releases/tag/v0.2.0"
-        ));
+        assert!(super::release_url_ok(&format!(
+            "https://github.com/{}/releases/tag/v0.2.0",
+            super::RELEASES_REPO
+        )));
         assert!(!super::release_url_ok(
             "https://github.com/someone/CryptoView-Releases/releases/tag/v0.2.0"
         ));
@@ -1143,5 +1120,23 @@ mod tests {
         assert!(!market_url_ok(
             &Url::parse("https://api.coingecko.com:8443/api/v3/global").unwrap()
         ));
+    }
+
+    #[test]
+    fn releases_repo_matches_the_platform() {
+        #[cfg(target_os = "linux")]
+        assert_eq!(super::RELEASES_REPO, "Mr-Aurevo-X/CryptoView-Linux-Releases");
+        #[cfg(not(target_os = "linux"))]
+        assert_eq!(super::RELEASES_REPO, "Mr-Aurevo-X/CryptoView-Releases");
+        // Une page de l'autre plateforme n'est jamais proposée.
+        #[cfg(target_os = "linux")]
+        assert!(!super::release_url_ok(
+            "https://github.com/Mr-Aurevo-X/CryptoView-Releases/releases/tag/v0.2.0"
+        ));
+        // Opt-in sous Linux : sans réglage, pas de vérification.
+        assert_eq!(
+            viewkit_platform::check_updates_enabled(None),
+            !cfg!(target_os = "linux")
+        );
     }
 }

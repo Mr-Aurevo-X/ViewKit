@@ -10,7 +10,7 @@ import { SOURCE_URL } from "@viewkit/core";
 import { useI18n } from "@/components/i18n-provider";
 import { categoryLabel, deskLabel, glossaryDesk, sectorLabel, t } from "@/i18n";
 import { APP_VERSION } from "@/lib/appVersion";
-import { onMobile } from "@/lib/desktop";
+import { onLinux, onMobile } from "@/lib/desktop";
 import { UPDATE_EVERY, type UpdateEvery, type UpdatePhase } from "@/lib/updates";
 import { GLOSSARY_EN } from "@/i18n/copy-en";
 import { ACTORS, actorById } from "@/lib/actors";
@@ -358,7 +358,7 @@ export function SettingsView({
               ))}
             </select>
           </label>
-          <p className="note">{t(ui, "updateHint")}</p>
+          <p className="note">{t(ui, onLinux() ? "updateFlatpak" : "updateHint")}</p>
         </fieldset>
       )}
       <label>
