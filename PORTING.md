@@ -31,7 +31,7 @@ path. Most of the network code (SSRF guards, capped reads, translation) stays in
 | 8 | `scripts/build-android.mjs`: `ANDROID_HOME ?? %LOCALAPPDATA%\Android\Sdk` | PluriView | Already falls back to `homedir()`. On Linux, set `ANDROID_HOME` (`~/Android/Sdk`). Unchanged. |
 | 9 | `scripts/scan-build-paths.mjs` (looks for `gamingview.exe`) | GamingView | Windows and APK check tool, unchanged. |
 | 10 | `LANCER.bat` | all three apps | `LANCER.sh` added (same role: `npm install` if needed, then `npm run desktop`). |
-| 11 | WebView2 (Windows engine) | Tauri | WebKitGTK 4.1 (`webkit2gtk-4.1`), from the GNOME 49 runtime in the Flatpak and from the system in development. The CSP and every feature used work the same (checked screen by screen). In the Flatpak, `WEBKIT_DISABLE_DMABUF_RENDERER=1` avoids a Wayland protocol error (`Error 71`) seen with the NVIDIA driver. |
+| 11 | WebView2 (Windows engine) | Tauri | WebKitGTK 4.1 (`webkit2gtk-4.1`), from the GNOME 51 runtime in the Flatpak and from the system in development. The CSP and every feature used work the same (checked screen by screen). In the Flatpak, `WEBKIT_DISABLE_DMABUF_RENDERER=1` avoids a Wayland protocol error (`Error 71`) seen with the NVIDIA driver. |
 | 12 | Custom title bar (`decorations: false`, `transparent`, `shadow`) | `tauri.conf.json`, `title-bar.tsx` | Kept. On Linux, minimise, maximise, close and drag work (checked). `shadow` has no effect on Linux; the CSS rounded corners stay. |
 | 13 | Platform detection with `/Android/` in the user agent | `desktop.ts`, `platform.ts` | Replaced by `detectPlatform` from `@viewkit/core`, which tells Windows, Linux and Android apart. Android is tested first, because its user agent contains "Linux". |
 | 14 | Windows CI (`windows.yml`, `workflow_dispatch`) | `.github/workflows` | Unchanged and **not triggered**. `ci-linux.yml` added (Ubuntu): `npm run check`, `cargo test` of the shared crate and of the three backends, `desktop-file-validate` and `appstreamcli validate`. |
@@ -43,11 +43,13 @@ path. Most of the network code (SSRF guards, capped reads, translation) stays in
   `org.mraurevox.PluriView`. The Tauri identifier `be.*.desktop` does not change, so
   the Windows and Android data folders stay where they are. On Linux the Wayland
   `app_id` is the binary name, hence `StartupWMClass=<app>` in the `.desktop` file.
-- Files: `apps/<app>/packaging/flatpak/<app-id>.{yml,desktop,metainfo.xml}`, 128 and
-  256 px icons (plus 512 px, or SVG for PluriView), licence files. The metainfo
+- Files: `apps/<app>/packaging/flatpak/<app-id>.{yml,desktop,metainfo.xml}`, licence files,
+  and Linux-only icons in the suite's hub style (`<app-id>.svg` plus `<app-id>-{128,256,512}.png`
+  made from it with `rsvg-convert`). The Windows and Android icons in `src-tauri/icons` are
+  unchanged. The metainfo
   `project_license` is `GPL-3.0-or-later`, the licence of the Windows apps.
-- Runtime `org.gnome.Platform//49` (WebKitGTK, GTK 3), SDK with the `rust-stable` and
-  `node22` extensions (branch 25.08).
+- Runtime `org.gnome.Platform//51` (WebKitGTK, GTK 3), SDK with the `rust-stable` and
+  `node22` extensions (branch 26.08).
 - Permissions, locked by `packages/core/tests/linux-packaging.test.ts`:
   - `--share=ipc`, `--socket=wayland`, `--socket=fallback-x11`, `--device=dri`: window and GPU rendering for WebKitGTK;
   - `--share=network`: these are feed readers (RSS, CoinGecko, alternative.me, Pricify, Yahoo Finance, ECB, MyMemory), plus the opt-in version check;

@@ -3,7 +3,7 @@
 # Flatpak de CryptoView (build local : packaging/build-flatpak.sh cryptoview).
 app-id: org.mraurevox.CryptoView
 runtime: org.gnome.Platform
-runtime-version: "49"
+runtime-version: "51"
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
@@ -46,9 +46,10 @@ modules:
       - install -Dm755 /run/build/cryptoview/target/release/cryptoview ${FLATPAK_DEST}/bin/cryptoview
       - install -Dm644 apps/cryptoview/packaging/flatpak/org.mraurevox.CryptoView.desktop ${FLATPAK_DEST}/share/applications/org.mraurevox.CryptoView.desktop
       - install -Dm644 apps/cryptoview/packaging/flatpak/org.mraurevox.CryptoView.metainfo.xml ${FLATPAK_DEST}/share/metainfo/org.mraurevox.CryptoView.metainfo.xml
-      - install -Dm644 apps/cryptoview/src-tauri/icons/128x128.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/org.mraurevox.CryptoView.png
-      - install -Dm644 apps/cryptoview/src-tauri/icons/128x128@2x.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/org.mraurevox.CryptoView.png
-      - install -Dm644 apps/cryptoview/src-tauri/icons/icon.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/org.mraurevox.CryptoView.png
+      - install -Dm644 apps/cryptoview/packaging/flatpak/org.mraurevox.CryptoView-128.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/org.mraurevox.CryptoView.png
+      - install -Dm644 apps/cryptoview/packaging/flatpak/org.mraurevox.CryptoView-256.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/org.mraurevox.CryptoView.png
+      - install -Dm644 apps/cryptoview/packaging/flatpak/org.mraurevox.CryptoView-512.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/org.mraurevox.CryptoView.png
+      - install -Dm644 apps/cryptoview/packaging/flatpak/org.mraurevox.CryptoView.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/org.mraurevox.CryptoView.svg
       - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/org.mraurevox.CryptoView apps/cryptoview/LICENSE apps/cryptoview/NOTICE apps/cryptoview/THIRD_PARTY_NOTICES.md
     sources:
       - type: dir

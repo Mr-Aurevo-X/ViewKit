@@ -35,9 +35,9 @@ command -v appstreamcli >/dev/null 2>&1 && appstreamcli validate --no-net "${ROO
 # Runtime, SDK et extensions (dépendances de build, depuis Flathub, en mode utilisateur).
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install --user --noninteractive flathub \
-  org.gnome.Platform//49 org.gnome.Sdk//49 \
-  org.freedesktop.Sdk.Extension.rust-stable//25.08 \
-  org.freedesktop.Sdk.Extension.node22//25.08
+  org.gnome.Platform//51 org.gnome.Sdk//51 \
+  org.freedesktop.Sdk.Extension.rust-stable//26.08 \
+  org.freedesktop.Sdk.Extension.node22//26.08
 
 mkdir -p "${OUT}"
 flatpak-builder --user --force-clean --disable-rofiles-fuse --state-dir="${STATE}" \
@@ -47,6 +47,11 @@ flatpak build-bundle "${REPO}" "${BUNDLE}" "${APP_ID}" \
 echo "OK → ${BUNDLE}"
 
 if [[ "${INSTALL}" == "--install" ]]; then
-  flatpak install --user --noninteractive --reinstall "${BUNDLE}"
+  if ! flatpak install --user --noninteractive --reinstall "${BUNDLE}"; then
+    # --reinstall échoue si le dépôt d'origine du bundle précédent a disparu :
+    # on désinstalle (les données de l'utilisateur sont conservées) puis on installe.
+    flatpak uninstall --user --noninteractive "${APP_ID}" || true
+    flatpak install --user --noninteractive "${BUNDLE}"
+  fi
   echo "Installé : flatpak run ${APP_ID}"
 fi

@@ -22,7 +22,7 @@ Articles stay in their original language (French, Dutch, German, Luxembourgish, 
 
 #### Install on Linux (Flatpak)
 
-Flatpak is the only Linux format. Build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 49 runtime and SDK extensions are fetched from Flathub):
+Flatpak is the only Linux format. Build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 51 runtime and SDK extensions are fetched from Flathub):
 
 ```bash
 packaging/build-flatpak.sh pluriview --install
@@ -43,7 +43,7 @@ A local crypto journal: news, prices, coin pages and market analyses. No price p
 
 #### Install on Linux (Flatpak)
 
-Flatpak is the only Linux format. Build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 49 runtime and SDK extensions are fetched from Flathub):
+Flatpak is the only Linux format. Build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 51 runtime and SDK extensions are fetched from Flathub):
 
 ```bash
 packaging/build-flatpak.sh cryptoview --install
@@ -64,7 +64,7 @@ The wire contract is described in [`apps/gamingview/schema/wire.schema.json`](ap
 
 #### Install on Linux (Flatpak)
 
-Flatpak is the only Linux format. Build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 49 runtime and SDK extensions are fetched from Flathub):
+Flatpak is the only Linux format. Build and install it locally (Flatpak and `flatpak-builder` needed; the GNOME 51 runtime and SDK extensions are fetched from Flathub):
 
 ```bash
 packaging/build-flatpak.sh gamingview --install

@@ -3,7 +3,7 @@
 # Flatpak de GamingView (build local : packaging/build-flatpak.sh gamingview).
 app-id: org.mraurevox.GamingView
 runtime: org.gnome.Platform
-runtime-version: "49"
+runtime-version: "51"
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
@@ -46,9 +46,10 @@ modules:
       - install -Dm755 /run/build/gamingview/target/release/gamingview ${FLATPAK_DEST}/bin/gamingview
       - install -Dm644 apps/gamingview/packaging/flatpak/org.mraurevox.GamingView.desktop ${FLATPAK_DEST}/share/applications/org.mraurevox.GamingView.desktop
       - install -Dm644 apps/gamingview/packaging/flatpak/org.mraurevox.GamingView.metainfo.xml ${FLATPAK_DEST}/share/metainfo/org.mraurevox.GamingView.metainfo.xml
-      - install -Dm644 apps/gamingview/src-tauri/icons/128x128.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/org.mraurevox.GamingView.png
-      - install -Dm644 apps/gamingview/src-tauri/icons/128x128@2x.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/org.mraurevox.GamingView.png
-      - install -Dm644 apps/gamingview/src-tauri/icons/icon.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/org.mraurevox.GamingView.png
+      - install -Dm644 apps/gamingview/packaging/flatpak/org.mraurevox.GamingView-128.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/org.mraurevox.GamingView.png
+      - install -Dm644 apps/gamingview/packaging/flatpak/org.mraurevox.GamingView-256.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/org.mraurevox.GamingView.png
+      - install -Dm644 apps/gamingview/packaging/flatpak/org.mraurevox.GamingView-512.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/org.mraurevox.GamingView.png
+      - install -Dm644 apps/gamingview/packaging/flatpak/org.mraurevox.GamingView.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/org.mraurevox.GamingView.svg
       - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/org.mraurevox.GamingView apps/gamingview/LICENSE apps/gamingview/NOTICE apps/gamingview/THIRD_PARTY_NOTICES.md
     sources:
       - type: dir

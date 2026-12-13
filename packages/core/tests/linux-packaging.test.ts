@@ -28,6 +28,8 @@ for (const [app, id] of APPS) {
     const manifest = read(`apps/${app}/packaging/flatpak/${id}.yml`);
     assert.match(manifest, new RegExp(`^app-id: ${id.replace(/\./g, "\\.")}$`, "m"));
     assert.match(manifest, /^runtime: org\.gnome\.Platform$/m);
+    // GNOME 49 est en fin de vie : runtime maintenu uniquement.
+    assert.match(manifest, /^runtime-version: "51"$/m);
     const args = manifest.slice(manifest.indexOf("finish-args:"), manifest.indexOf("modules:"));
     const all = [...args.matchAll(/^\s+- (--\S+)/gm)].map((match) => match[1]);
     // Les --env= ne donnent aucun accès ; seul le contournement dmabuf de WebKitGTK est admis.
@@ -49,6 +51,28 @@ for (const [app, id] of APPS) {
     const metainfo = read(`apps/${app}/packaging/flatpak/${id}.metainfo.xml`);
     assert.match(metainfo, new RegExp(`<id>${id.replace(/\./g, "\\.")}</id>`));
     assert.match(metainfo, /<project_license>GPL-3\.0-or-later<\/project_license>/);
+  });
+}
+
+for (const [app, id] of APPS) {
+  test(`${id} : icônes Linux au style des hubs, sans toucher aux icônes Windows/Android`, () => {
+    const manifest = read(`apps/${app}/packaging/flatpak/${id}.yml`);
+    const own = `apps/${app}/packaging/flatpak/${id}`;
+    for (const size of [128, 256, 512]) {
+      assert.ok(
+        manifest.includes(`${own}-${size}.png \${FLATPAK_DEST}/share/icons/hicolor/${size}x${size}/apps/${id}.png`),
+        `PNG ${size} manquant`,
+      );
+      const png = readFileSync(new URL(`../../../${own}-${size}.png`, import.meta.url));
+      assert.equal(png.readUInt32BE(16), size);
+      assert.equal(png.readUInt32BE(20), size);
+    }
+    assert.ok(manifest.includes(`${own}.svg \${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${id}.svg`));
+    assert.doesNotMatch(manifest, /src-tauri\/icons|public\/favicon/);
+    const svg = read(`${own}.svg`);
+    assert.match(svg, /viewBox="0 0 128 128"/);
+    assert.match(svg, /<rect width="128" height="128" rx="28" fill="#12141a"\/>/);
+    assert.doesNotMatch(svg, /<text/);
   });
 }
 

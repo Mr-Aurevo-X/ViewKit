@@ -3,7 +3,7 @@
 # Flatpak de PluriView (build local : packaging/build-flatpak.sh pluriview).
 app-id: org.mraurevox.PluriView
 runtime: org.gnome.Platform
-runtime-version: "49"
+runtime-version: "51"
 sdk: org.gnome.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.rust-stable
@@ -46,9 +46,10 @@ modules:
       - install -Dm755 /run/build/pluriview/target/release/pluriview ${FLATPAK_DEST}/bin/pluriview
       - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView.desktop ${FLATPAK_DEST}/share/applications/org.mraurevox.PluriView.desktop
       - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView.metainfo.xml ${FLATPAK_DEST}/share/metainfo/org.mraurevox.PluriView.metainfo.xml
-      - install -Dm644 apps/pluriview/src-tauri/icons/128x128.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/org.mraurevox.PluriView.png
-      - install -Dm644 apps/pluriview/src-tauri/icons/128x128@2x.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/org.mraurevox.PluriView.png
-      - install -Dm644 apps/pluriview/public/favicon.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/org.mraurevox.PluriView.svg
+      - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView-128.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/org.mraurevox.PluriView.png
+      - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView-256.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/org.mraurevox.PluriView.png
+      - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView-512.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/org.mraurevox.PluriView.png
+      - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/org.mraurevox.PluriView.svg
       - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/org.mraurevox.PluriView apps/pluriview/LICENSE apps/pluriview/NOTICE apps/pluriview/THIRD_PARTY_NOTICES.md
     sources:
       - type: dir
