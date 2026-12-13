@@ -4,7 +4,13 @@
  * Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
  */
 
-const RELEASES_REPO = "https://github.com/Mr-Aurevo-X/PluriView-Releases";
+import { checksUpdatesByDefault, releasesRepo } from "@viewkit/core";
+
+// Installateurs Windows sur PluriView-Releases ; Flatpak sur PluriView-Linux
+// (sous Linux, la vérification est opt-in et le bouton n'ouvre que la page de release).
+const REPO = releasesRepo("Mr-Aurevo-X", "PluriView");
+const RELEASES_REPO = `https://github.com/${REPO}`;
+const DOWNLOAD_PATH = new RegExp(`^/${REPO}/releases/download/(v?\\d+\\.\\d+\\.\\d+)/[^/]+$`);
 export const RELEASES_PAGE = `${RELEASES_REPO}/releases/latest`;
 
 export type UpdateManifest = {
@@ -24,6 +30,12 @@ export type UpdatePhase =
 export type UpdateEvery = "off" | "start" | "6" | "12" | "24";
 
 export const UPDATE_EVERY: UpdateEvery[] = ["off", "start", "6", "12", "24"];
+
+/** Fréquence par défaut : chaque jour sous Windows (comme avant), désactivée sous
+ * Linux, où la vérification est opt-in (le Flatpak se met à jour par `flatpak update`). */
+export function defaultUpdateEvery(): UpdateEvery {
+  return checksUpdatesByDefault() ? "24" : "off";
+}
 
 export function parseUpdateManifest(body: string): UpdateManifest | null {
   try {
@@ -60,7 +72,7 @@ export function releasePageUrl(downloadUrl: string | null): string {
     return RELEASES_PAGE;
   }
   // Only PluriView's release repository is accepted, with a plain version tag.
-  const match = url.pathname.match(/^\/Mr-Aurevo-X\/PluriView-Releases\/releases\/download\/(v?\d+\.\d+\.\d+)\/[^/]+$/);
+  const match = url.pathname.match(DOWNLOAD_PATH);
   if (url.protocol === "https:" && url.hostname === "github.com" && match) {
     return `${RELEASES_REPO}/releases/tag/${match[1]}`;
   }

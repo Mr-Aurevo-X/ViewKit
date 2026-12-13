@@ -17,6 +17,8 @@ Because the publisher does not gather, store or receive personal data, GDPR righ
 | Feed cache (`wire-cache.json`), translation cache (`translations.json`), market caches (`markets.json`, `global.json`, `coin-*.json`, `chart-*.json`, `fear-greed.json`) | `%APPDATA%\be.cryptoview.desktop\` |
 | Release notice setting, shared with the other Mr-Aurevo-X apps | `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` |
 
+On Linux (Flatpak `org.mraurevox.CryptoView`), the same data lives in the app's sandbox: settings in `~/.var/app/org.mraurevox.CryptoView/data/be.cryptoview.desktop/`, caches in `~/.var/app/org.mraurevox.CryptoView/cache/be.cryptoview.desktop/`; the shared release notice setting in `~/.config/Mr-Aurevo-X/user-settings.json`. Outside Flatpak (development build), the XDG folders are used: `~/.local/share/be.cryptoview.desktop/`, `~/.cache/be.cryptoview.desktop/` and `~/.config/Mr-Aurevo-X/`.
+
 Nothing in this list is sent anywhere.
 
 ## 3. Network requests (not publisher telemetry)
@@ -33,7 +35,7 @@ CryptoView is a reader: it needs the network. Every request goes straight from y
 | Coin logos | Images shown in the lists and coin pages | `coin-images.coingecko.com`, `assets.coingecko.com` |
 | Fear & Greed index | Markets tab | `api.alternative.me` |
 | Translation | A headline or excerpt in another language: **that text leaves this PC** | `api.mymemory.translated.net` |
-| Release notice | Reads the latest release of the public `Mr-Aurevo-X/CryptoView-Releases` repository. Nothing is downloaded. Can be turned off in Settings | `api.github.com` |
+| Release notice | Reads the latest release of the public `Mr-Aurevo-X/CryptoView-Releases` repository. Nothing is downloaded. Can be turned off in Settings On Linux it reads `Mr-Aurevo-X/CryptoView-Linux` instead, only once you turn it on or press the check button (off by default); Flatpak installs the updates. | `api.github.com` |
 | Article and release links | Opened in your browser only when **you** click | That site, under its own privacy policy |
 
 Translated, the operator of MyMemory, may keep the text sent for translation under its own terms: do not translate anything private. Translation is limited by MyMemory to a few thousand characters a day per IP address.
@@ -50,6 +52,8 @@ A feed may redirect to another address of its publisher; the app follows the red
 2. Uninstall it from Windows Settings › Apps (the uninstaller can also delete the app data).
 3. Delete the folders `%APPDATA%\be.cryptoview.desktop\` and `%LOCALAPPDATA%\be.cryptoview.desktop\` if they are still there.
 4. Delete `%LOCALAPPDATA%\Mr-Aurevo-X\user-settings.json` too if no other Mr-Aurevo-X app uses it.
+
+On Linux (Flatpak): close CryptoView, run `flatpak uninstall --delete-data org.mraurevox.CryptoView`, then delete `~/.config/Mr-Aurevo-X/user-settings.json` if no other Mr-Aurevo-X app uses it.
 
 Nothing else is kept, on this computer or elsewhere by Mr-Aurevo-X.
 

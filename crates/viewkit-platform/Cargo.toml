@@ -1,0 +1,13 @@
+[package]
+name = "viewkit-platform"
+version = "0.1.0"
+description = "ViewKit : ce qui change d'une plateforme à l'autre (dossiers, réglage partagé, canal de mise à jour)"
+authors = ["Mr-Aurevo-X"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/Mr-Aurevo-X/ViewKit"
+edition = "2021"
+rust-version = "1.92"
+publish = false
+
+[dependencies]
+serde_json = "1"

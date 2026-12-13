@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=CryptoView
+Comment=Local crypto journal
+Comment[fr]=Journal local de la crypto
+Exec=cryptoview
+Icon=org.mraurevox.CryptoView
+Terminal=false
+Categories=Network;News;
+Keywords=news;rss;journal;actualités;crypto;bitcoin;
+StartupNotify=true
+StartupWMClass=cryptoview

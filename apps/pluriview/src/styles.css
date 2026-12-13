@@ -442,6 +442,13 @@ html.window-max .app { border-radius: 0; background: var(--paper); }
 :root[data-theme="clair"] .void-frame,
 :root[data-theme="journal"] .void-frame,
 html.window-max .void-frame { display: none; }
+/* Linux : fenêtre opaque (src-tauri/tauri.linux.conf.json), le cadre remplit le rectangle
+   jusqu'au bord, dans tous les thèmes. Windows et Android gardent leurs coins arrondis. */
+html[data-platform="linux"],
+html[data-platform="linux"] body,
+html[data-platform="linux"] #root { background: var(--paper); }
+html[data-platform="linux"]:not(.window-max) .app { border-radius: 0; border-right: 0; }
+html[data-platform="linux"] .void-frame { border-radius: 0; }
 .titlebar {
   display: flex;
   align-items: stretch;

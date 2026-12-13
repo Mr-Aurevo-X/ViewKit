@@ -4,12 +4,15 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "@/components/i18n-provider";
 import { t } from "@/i18n";
-import { checkUpdate, inDesktop, setUpdateCheck, type UpdateInfo } from "@/lib/desktop";
+import { checksUpdatesByDefault } from "@viewkit/core";
+import { checkUpdate, inDesktop, onLinux, setUpdateCheck, updateFailure, type UpdateInfo } from "@/lib/desktop";
+
 
 export function UpdateSettings() {
   const { ui } = useI18n();
   const [info, setInfo] = useState<UpdateInfo | null>(null);
-  const [enabled, setEnabled] = useState(true);
+  // Sous Linux la vérification est opt-in : décochée tant que le backend n'a pas répondu.
+  const [enabled, setEnabled] = useState(checksUpdatesByDefault());
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -47,6 +50,11 @@ export function UpdateSettings() {
     }
   }
 
+  function failure(raw: string): string {
+    const found = updateFailure(raw);
+    return found.key === "updNoRelease" ? t(ui, "updNoRelease") : t(ui, "updFailed", { error: found.error });
+  }
+
   return (
     <fieldset>
       <legend>{t(ui, "updTitle")}</legend>
@@ -54,11 +62,11 @@ export function UpdateSettings() {
         <input type="checkbox" checked={enabled} onChange={(event) => void toggle(event.target.checked)} />
         {t(ui, "updToggle")}
       </label>
-      <p className="note">{t(ui, "updHint")}</p>
+      <p className="note">{t(ui, onLinux() ? "updHintLinux" : "updHint")}</p>
       <button type="button" onClick={() => void now()} disabled={busy}>
         {busy ? t(ui, "updChecking") : t(ui, "updNow")}
       </button>
-      {info?.error ? <p className="note">{t(ui, "updFailed", { error: info.error })}</p> : null}
+      {info?.error ? <p className="note">{failure(info.error)}</p> : null}
       {info && !info.error && info.newer && info.url ? (
         <p className="note">
           {t(ui, "updAvailable", { latest: info.latest ?? "", current: info.current })}{" "}

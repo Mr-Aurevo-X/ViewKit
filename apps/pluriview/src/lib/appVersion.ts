@@ -4,4 +4,4 @@
  * Author: Mr-Aurevo-X | https://github.com/Mr-Aurevo-X
  */
 
-export const APP_VERSION = "2.1.0";
+export const APP_VERSION = "2.2.0";

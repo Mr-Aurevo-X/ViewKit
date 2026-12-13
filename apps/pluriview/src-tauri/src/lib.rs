@@ -25,8 +25,14 @@ const TRANSLATE_HOST: &str = "api.mymemory.translated.net";
 const MAX_TRANSLATE_BATCH: usize = 16;
 const MAX_TRANSLATE_CHARS: usize = 420;
 const MAX_TRANSLATION_CACHE: usize = 1500;
+/// Manifeste de la dernière publication : installateurs Windows sur `PluriView-Releases`,
+/// Flatpak sur `PluriView-Linux` (vérification opt-in sous Linux).
+#[cfg(not(target_os = "linux"))]
 const UPDATE_URL: &str =
     "https://github.com/Mr-Aurevo-X/PluriView-Releases/releases/latest/download/latest.json";
+#[cfg(target_os = "linux")]
+const UPDATE_URL: &str =
+    "https://github.com/Mr-Aurevo-X/PluriView-Linux/releases/latest/download/latest.json";
 const UPDATE_HOSTS: [&str; 3] = [
     "github.com",
     "release-assets.githubusercontent.com",
@@ -331,11 +337,18 @@ async fn pull(http: &reqwest::Client, raw: &str) -> FeedBody {
     }
 }
 
-fn cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let directory = app
+/// Dossier des caches : `$XDG_CACHE_HOME/<identifiant>` sous Linux, le dossier de
+/// données de l'app sous Windows et Android (inchangé). Voir `viewkit-platform`.
+fn cache_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let data = app
         .path()
         .app_data_dir()
         .map_err(|_| "Dossier local introuvable".to_string())?;
+    Ok(viewkit_platform::cache_root(data, app.path().app_cache_dir().ok()))
+}
+
+fn cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    let directory = cache_dir(app)?;
     std::fs::create_dir_all(&directory).map_err(|_| "Dossier local inaccessible".to_string())?;
     Ok(directory.join("wire-cache.json"))
 }
@@ -416,8 +429,12 @@ fn update_url_ok(url: &Url) -> bool {
             .is_some_and(|host| UPDATE_HOSTS.contains(&host))
 }
 
+const CHANNEL: &str = viewkit_platform::update_channel(viewkit_platform::CURRENT_OS).as_str();
+
 #[derive(Serialize)]
 struct UpdateCheck {
+    /// « github » (Windows), « flatpak » (Linux) ou « manual » (Android).
+    channel: &'static str,
     status: Option<u16>,
     body: Option<String>,
 }
@@ -425,6 +442,7 @@ struct UpdateCheck {
 #[tauri::command]
 async fn check_update() -> UpdateCheck {
     let failed = UpdateCheck {
+        channel: CHANNEL,
         status: None,
         body: None,
     };
@@ -455,6 +473,7 @@ async fn check_update() -> UpdateCheck {
     }
     if !response.status().is_success() {
         return UpdateCheck {
+            channel: CHANNEL,
             status: Some(status),
             body: None,
         };
@@ -463,6 +482,7 @@ async fn check_update() -> UpdateCheck {
         return failed;
     };
     UpdateCheck {
+        channel: CHANNEL,
         status: Some(status),
         body: String::from_utf8(bytes).ok(),
     }
@@ -537,10 +557,7 @@ fn status_ok(value: &Option<serde_json::Value>) -> bool {
 }
 
 fn translation_cache_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
-    let directory = app
-        .path()
-        .app_data_dir()
-        .map_err(|_| "Dossier local introuvable".to_string())?;
+    let directory = cache_dir(app)?;
     std::fs::create_dir_all(&directory).map_err(|_| "Dossier local inaccessible".to_string())?;
     Ok(directory.join("translations.json"))
 }
@@ -782,7 +799,6 @@ mod tests {
     #[test]
     fn update_hosts_only() {
         assert!(update_url_ok(&Url::parse(super::UPDATE_URL).unwrap()));
-        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/PluriView-Releases/"));
         assert!(update_url_ok(
             &Url::parse(
                 "https://release-assets.githubusercontent.com/github-production-release-asset/1/2"
@@ -822,5 +838,15 @@ mod tests {
         assert!(super::MARKET_URLS
             .iter()
             .any(|raw| raw.contains("EXR/D.CHF.EUR")));
+    }
+
+    #[test]
+    fn update_manifest_matches_the_platform() {
+        #[cfg(target_os = "linux")]
+        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/PluriView-Linux/"));
+        #[cfg(not(target_os = "linux"))]
+        assert!(super::UPDATE_URL.starts_with("https://github.com/Mr-Aurevo-X/PluriView-Releases/"));
+        assert!(!super::UPDATE_URL.ends_with(".exe"));
+        assert_eq!(super::CHANNEL, if cfg!(target_os = "linux") { "flatpak" } else if cfg!(target_os = "android") { "manual" } else { "github" });
     }
 }

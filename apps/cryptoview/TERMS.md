@@ -10,13 +10,13 @@ The license is the GNU General Public License, version 3 or later (`LICENSE`). T
 
 CryptoView is free software under GPL-3.0-or-later. Source code: https://github.com/Mr-Aurevo-X/ViewKit (`apps/cryptoview`).
 
-Official binaries: the GitHub Releases of `Mr-Aurevo-X/CryptoView-Releases`. Versions 0.3.1 and earlier were published under the PolyForm Noncommercial License 1.0.0 and remain under that license.
+Official binaries: the GitHub Releases of `Mr-Aurevo-X/CryptoView-Releases`. On Linux, the only official format is the Flatpak `org.mraurevox.CryptoView`, published on the GitHub Releases of `Mr-Aurevo-X/CryptoView-Linux`. Versions 0.3.1 and earlier were published under the PolyForm Noncommercial License 1.0.0 and remain under that license.
 
 Copies must keep the copyright notices, the source headers and the legal texts, as the GPL requires. Names and logos: see `TRADEMARK.md`.
 
 ## 2. No updates guaranteed
 
-The software is delivered as a finished, standalone build. The publisher has **no obligation** to provide future versions, patches, OS compatibility fixes, or maintenance. There is no automatic in-app update: CryptoView may show a notice when the latest GitHub release is newer, with a link that opens the release in the browser. A new version is installed by hand.
+The software is delivered as a finished, standalone build. The publisher has **no obligation** to provide future versions, patches, OS compatibility fixes, or maintenance. There is no automatic in-app update: CryptoView may show a notice when the latest GitHub release is newer, with a link that opens the release in the browser. A new version is installed by hand. On Linux, updates are installed through Flatpak (`flatpak update` or a software centre); the in-app version check is off by default and, once turned on, only reads the latest release number on `CryptoView-Linux`.
 
 ## 3. As-is / as-available — total disclaimer
 
@@ -35,6 +35,8 @@ The "strengths" and "points of caution" on a coin page are computed mechanically
 Headlines, excerpts, logos and project names remain the property of their authors and publishers. CryptoView does not rewrite them, quotes them with their source and links to the original. Prices and coin pages are provided by CoinGecko and the Fear & Greed index by alternative.me, under their own terms.
 
 Windows may show "Windows protected your PC": official binaries are not Authenticode-signed. That is a SmartScreen reputation warning, not an antivirus verdict.
+
+On Linux, the Flatpak is not signed with a publisher key and runs in the Flatpak sandbox with the permissions listed in its manifest (network, display, and the shared `~/.config/Mr-Aurevo-X/` folder only).
 
 ## 6. Contributions
 

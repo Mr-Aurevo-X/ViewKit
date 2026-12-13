@@ -16,6 +16,8 @@ Because the publisher does not gather, store or receive personal data, GDPR righ
 | Settings (including switched-off sources and added feeds), followed stories, read stories, theme | WebView `localStorage`, in `%LOCALAPPDATA%\be.pluriview.desktop\EBWebView\` |
 | Feed cache (`wire-cache.json`), translation cache (`translations.json`) | `%APPDATA%\be.pluriview.desktop\` |
 
+On Linux (Flatpak `org.mraurevox.PluriView`), the same data lives in the app's sandbox: settings in `~/.var/app/org.mraurevox.PluriView/data/be.pluriview.desktop/`, caches in `~/.var/app/org.mraurevox.PluriView/cache/be.pluriview.desktop/`. Outside Flatpak (development build), the XDG folders are used: `~/.local/share/be.pluriview.desktop/`, `~/.cache/be.pluriview.desktop/`.
+
 Nothing in this list is sent anywhere.
 
 ## 3. Network requests (not publisher telemetry)
@@ -30,7 +32,7 @@ PluriView is a reader: it needs the network. Every request goes straight from yo
 | Feeds you add yourself | Same, for a feed you typed in Settings (https only, public addresses only, at most 30) | The host you chose |
 | Market quotes | Markets tab, every two minutes while it is open (fixed addresses in `src-tauri/src/lib.rs`) | `query1.finance.yahoo.com`, `data-api.ecb.europa.eu` |
 | Translation | Only when **you** press Translate on a story: **that headline and excerpt leave this PC** | `api.mymemory.translated.net` |
-| Update check | Reads `latest.json` of the public `Mr-Aurevo-X/PluriView-Releases` repository at startup, then at the interval chosen in Settings (default 24 h). Nothing is downloaded. Can be turned off in Settings | `github.com`, then the GitHub release file hosts (`release-assets.githubusercontent.com`, `objects.githubusercontent.com`) |
+| Update check | Reads `latest.json` of the public `Mr-Aurevo-X/PluriView-Releases` repository at startup, then at the interval chosen in Settings (default 24 h). Nothing is downloaded. Can be turned off in Settings On Linux it reads `Mr-Aurevo-X/PluriView-Linux` instead, only once you turn it on or press the check button (off by default); Flatpak installs the updates. | `github.com`, then the GitHub release file hosts (`release-assets.githubusercontent.com`, `objects.githubusercontent.com`) |
 | Article and release links | Opened in your browser only when **you** click | That site, under its own privacy policy |
 
 Translated, the operator of MyMemory, may keep the text sent for translation under its own terms: do not translate anything private. Translation is limited by MyMemory to a few thousand characters a day per IP address.
@@ -48,6 +50,8 @@ The 43 feeds, with their full addresses, are listed in `docs/sources.md`. They u
 1. Close PluriView.
 2. Uninstall it from Windows Settings › Apps (the uninstaller can also delete the app data).
 3. Delete the folders `%APPDATA%\be.pluriview.desktop\` and `%LOCALAPPDATA%\be.pluriview.desktop\` if they are still there.
+
+On Linux (Flatpak): close PluriView, run `flatpak uninstall --delete-data org.mraurevox.PluriView`.
 
 Nothing else is kept, on this computer or elsewhere by Mr-Aurevo-X.
 

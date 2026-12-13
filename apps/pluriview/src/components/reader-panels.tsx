@@ -18,7 +18,7 @@ import { UPDATE_EVERY, type UpdateEvery, type UpdatePhase } from "@/lib/updates"
 import type { FeedLanguage, ReaderSettings, SourceHealth, Story, ThemeId, UiLang } from "@/lib/types";
 import { SourcesSettings } from "./sources-settings";
 import { StoryCard } from "./story-bits";
-import { isAndroid } from "@/lib/platform";
+import { isAndroid, isLinux } from "@/lib/platform";
 
 export function Journal({
   stories,
@@ -276,7 +276,7 @@ export function SettingsView({
             ))}
           </select>
         </label>
-        <p className="note">{t(ui, "updateHint")}</p>
+        <p className="note">{t(ui, isLinux() ? "updateFlatpak" : "updateHint")}</p>
       </fieldset>
       )}
       <label>

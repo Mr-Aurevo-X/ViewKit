@@ -1,6 +1,8 @@
 // Copyright (C) 2026 Mr-Aurevo-X
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import { detectPlatform } from "@viewkit/core";
+
 export type FeedResponse = {
   url: string;
   status: number | null;
@@ -15,7 +17,12 @@ export function inDesktop(): boolean {
 
 /** Vrai dans l'app Android : pas de barre de fenêtre, Android gère la fenêtre. */
 export function onAndroid(): boolean {
-  return typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
+  return detectPlatform() === "android";
+}
+
+/** Vrai dans l'app Linux (WebKitGTK) : la mise à jour s'installe par Flatpak. */
+export function onLinux(): boolean {
+  return detectPlatform() === "linux";
 }
 
 export async function fetchFeeds(urls: string[]): Promise<FeedResponse[]> {
@@ -63,6 +70,8 @@ export async function translateTexts(items: TranslateIn[]): Promise<TranslateOut
 }
 
 export type UpdateInfo = {
+  /** « github » (Windows), « flatpak » (Linux, vérification opt-in), « manual » (Android). */
+  channel: "github" | "flatpak" | "manual";
   enabled: boolean;
   current: string;
   latest: string | null;
@@ -71,7 +80,8 @@ export type UpdateInfo = {
   error: string | null;
 };
 
-/** Lecture seule de la dernière release publique. Rien n'est téléchargé. */
+/** Lecture seule de la dernière release publique (CryptoView-Releases sous Windows,
+ * CryptoView-Linux sous Linux). Rien n'est téléchargé. */
 export async function checkUpdate(force: boolean): Promise<UpdateInfo | null> {
   if (!inDesktop()) return null;
   const { invoke } = await import("@tauri-apps/api/core");
@@ -81,4 +91,9 @@ export async function checkUpdate(force: boolean): Promise<UpdateInfo | null> {
 export async function setUpdateCheck(enabled: boolean): Promise<boolean> {
   const { invoke } = await import("@tauri-apps/api/core");
   return invoke<boolean>("set_update_check", { enabled });
+}
+
+/** Message d'échec lisible : un dépôt de releases absent ou encore privé répond 404. */
+export function updateFailure(error: string): { key: "updNoRelease" } | { key: "updFailed"; error: string } {
+  return /^HTTP 40[34]$/.test(error.trim()) ? { key: "updNoRelease" } : { key: "updFailed", error };
 }

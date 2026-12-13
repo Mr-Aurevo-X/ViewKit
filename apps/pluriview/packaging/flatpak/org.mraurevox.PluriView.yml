@@ -1,0 +1,72 @@
+# Copyright (C) 2026 Mr-Aurevo-X
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Flatpak de PluriView (build local : packaging/build-flatpak.sh pluriview).
+app-id: org.mraurevox.PluriView
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  - org.freedesktop.Sdk.Extension.node22
+command: pluriview
+finish-args:
+  # Fenêtre : Wayland, X11 seulement en repli, accélération GPU pour WebKitGTK.
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # WebKitGTK dans le bac à sable : le rendu dmabuf provoque une erreur de protocole
+  # Wayland (« Error 71 ») avec certains pilotes (NVIDIA). Variable d'environnement,
+  # pas une permission.
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
+  # Lecteur de flux : lit les flux RSS et API publics déclarés dans l'app
+  # (et, si l'utilisateur l'active, le numéro de version sur PluriView-Linux).
+  - --share=network
+  # Réglage partagé des apps Mr-Aurevo-X : ~/.config/Mr-Aurevo-X/user-settings.json.
+  - --filesystem=xdg-config/Mr-Aurevo-X:create
+  # Aucun autre accès : pas de home, pas de bus de session ; les liens s'ouvrent
+  # par le portail OpenURI (toujours disponible dans le bac à sable).
+modules:
+  - name: pluriview
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/node22/bin
+      # Build local : npm et cargo téléchargent leurs dépendances (versions figées
+      # par package-lock.json et Cargo.lock). L'app installée n'a que --share=network.
+      build-args:
+        - --share=network
+      env:
+        CARGO_HOME: /run/build/pluriview/cargo
+        npm_config_cache: /run/build/pluriview/npm-cache
+        CARGO_TARGET_DIR: /run/build/pluriview/target
+    build-commands:
+      - npm ci --no-audit --no-fund
+      - npm run build --workspace pluriview
+      - cargo build --release --locked --manifest-path apps/pluriview/src-tauri/Cargo.toml --features tauri/custom-protocol
+      - install -Dm755 /run/build/pluriview/target/release/pluriview ${FLATPAK_DEST}/bin/pluriview
+      - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView.desktop ${FLATPAK_DEST}/share/applications/org.mraurevox.PluriView.desktop
+      - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView.metainfo.xml ${FLATPAK_DEST}/share/metainfo/org.mraurevox.PluriView.metainfo.xml
+      - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView-128.png ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/org.mraurevox.PluriView.png
+      - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView-256.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/org.mraurevox.PluriView.png
+      - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView-512.png ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/org.mraurevox.PluriView.png
+      - install -Dm644 apps/pluriview/packaging/flatpak/org.mraurevox.PluriView.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/org.mraurevox.PluriView.svg
+      - install -Dm644 -t ${FLATPAK_DEST}/share/licenses/org.mraurevox.PluriView apps/pluriview/LICENSE apps/pluriview/NOTICE apps/pluriview/THIRD_PARTY_NOTICES.md
+    sources:
+      - type: dir
+        path: ../../../..
+        skip:
+          - node_modules
+          - .flatpak-builder
+          - dist
+          - apps/cryptoview/node_modules
+          - apps/gamingview/node_modules
+          - apps/pluriview/node_modules
+          - apps/cryptoview/dist
+          - apps/gamingview/dist
+          - apps/pluriview/dist
+          - apps/cryptoview/src-tauri/target
+          - apps/gamingview/src-tauri/target
+          - apps/pluriview/src-tauri/target
+          - apps/cryptoview/src-tauri/gen/android
+          - apps/gamingview/src-tauri/gen/android
+          - apps/pluriview/src-tauri/gen/android

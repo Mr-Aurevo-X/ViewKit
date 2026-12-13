@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { isAndroid } from "../src/lib/platform";
+import { checksReleases, isAndroid, isLinux } from "../src/lib/platform";
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
@@ -33,7 +33,8 @@ test("android_project_is_committed_without_build_machine_paths", () => {
 });
 
 test("android_never_checks_the_windows_release", () => {
-  assert.match(read("src/lib/use-updates.ts"), /if \(!inDesktop\(\) \|\| isAndroid\(\)\) return;/);
+  assert.match(read("src/lib/use-updates.ts"), /if \(!inDesktop\(\) \|\| !checksReleases\(\)\) return;/);
+  assert.equal(checksReleases("Mozilla/5.0 (Linux; Android 16; CPH2493 Build/AP3A; wv) AppleWebKit/537.36 Chrome/158.0 Mobile Safari/537.36"), false);
   assert.match(read("src/components/reader-panels.tsx"), /\{isAndroid\(\) \? \(\s*<p className="note">\{t\(ui, "appVersion"/);
 });
 
@@ -47,4 +48,13 @@ test("android_system_bars_are_dark_and_never_cover_the_page", () => {
 
 test("phone_keeps_the_freshness_pill_on_one_line", () => {
   assert.match(read("src/styles.css"), /html\.mobile \.fresh-pill \{ white-space: nowrap; \}/);
+});
+
+test("linux_reads_its_own_release_repository_on_demand", () => {
+  const gtk = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko)";
+  assert.ok(isLinux(gtk));
+  assert.ok(!isAndroid(gtk));
+  assert.ok(checksReleases(gtk));
+  assert.ok(!isLinux("Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 Chrome/158.0 Mobile Safari/537.36"));
+  assert.match(read("src/components/reader-panels.tsx"), /isLinux\(\) \? "updateFlatpak" : "updateHint"/);
 });

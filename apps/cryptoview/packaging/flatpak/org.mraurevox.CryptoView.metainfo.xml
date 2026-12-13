@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 Mr-Aurevo-X -->
+<component type="desktop-application">
+  <id>org.mraurevox.CryptoView</id>
+  <name>CryptoView</name>
+  <summary>Local crypto journal</summary>
+  <summary xml:lang="fr">Journal local de la crypto</summary>
+  <description>
+    <p>CryptoView is a local crypto journal: news, prices, coin pages and market analyses, read from public feeds. No price prediction, no investment advice.</p>
+    <p>Local-first: no telemetry, no account. The app only reads the public feeds and APIs it declares. The new-version check is off by default; updates come through Flatpak.</p>
+  </description>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="org.mraurevox">
+    <name>Mr-Aurevo-X</name>
+  </developer>
+  <url type="homepage">https://github.com/Mr-Aurevo-X/ViewKit</url>
+  <url type="vcs-browser">https://github.com/Mr-Aurevo-X/ViewKit</url>
+  <launchable type="desktop-id">org.mraurevox.CryptoView.desktop</launchable>
+  <provides>
+    <binary>cryptoview</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <branding>
+    <color type="primary" scheme_preference="dark">#030304</color>
+  </branding>
+  <releases>
+    <release version="0.5.0" date="2026-12-13">
+      <description>
+        <p>First release of the Linux edition, in its own repository Mr-Aurevo-X/CryptoView-Linux: Flatpak on GNOME 51, settings and caches in the XDG folders, opt-in update check against this repository, opaque window with a square frame, icon in the suite style.</p>
+      </description>
+    </release>
+    <release version="0.4.0" date="2026-12-13"/>
+  </releases>
+</component>
