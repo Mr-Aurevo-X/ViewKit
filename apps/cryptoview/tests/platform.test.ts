@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { updateFailure } from "../src/lib/desktop";
 
-const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
 test("un dépôt de releases absent ou privé donne un message clair, non bloquant", () => {
   assert.deepEqual(updateFailure("HTTP 404"), { key: "updNoRelease" });

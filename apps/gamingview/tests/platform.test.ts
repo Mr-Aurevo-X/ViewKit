@@ -7,7 +7,7 @@ import test from "node:test";
 import { checksUpdatesByDefault, releasesRepo } from "@viewkit/core";
 import { defaultUpdateEvery } from "../src/lib/updates";
 
-const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 
 test("fréquence par défaut : quotidienne hors Linux, désactivée sous Linux (opt-in)", () => {
   assert.equal(defaultUpdateEvery(), "24");

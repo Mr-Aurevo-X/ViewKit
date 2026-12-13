@@ -9,8 +9,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 // Les workflows sont à la racine du monorepo ViewKit.
-const ci = readFileSync(new URL("../../../.github/workflows/ci-gamingview.yml", import.meta.url), "utf8");
-const windows = readFileSync(new URL("../../../.github/workflows/windows.yml", import.meta.url), "utf8");
+const ci = readFileSync(new URL("../../../.github/workflows/ci-gamingview.yml", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+const windows = readFileSync(new URL("../../../.github/workflows/windows.yml", import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { scripts: Record<string, string> };
 
 test("la CI lance npm run check et annule le run précédent d'une branche", () => {
