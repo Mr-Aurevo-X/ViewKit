@@ -48,6 +48,8 @@ for (const [app, id] of APPS) {
     const desktop = read(`apps/${app}/packaging/flatpak/${id}.desktop`);
     assert.match(desktop, new RegExp(`^Icon=${id.replace(/\./g, "\\.")}$`, "m"));
     assert.match(desktop, new RegExp(`^Exec=${app}$`, "m"));
+    // KDE rattache la fenêtre à son icône par sa classe (app_id Wayland, WM_CLASS X11).
+    assert.match(desktop, new RegExp(`^StartupWMClass=${id.replace(/\./g, "\\.")}$`, "m"));
     const metainfo = read(`apps/${app}/packaging/flatpak/${id}.metainfo.xml`);
     assert.match(metainfo, new RegExp(`<id>${id.replace(/\./g, "\\.")}</id>`));
     assert.match(metainfo, /<project_license>GPL-3\.0-or-later<\/project_license>/);
@@ -108,6 +110,25 @@ for (const [app] of APPS) {
     assert.match(block, /html\[data-platform="linux"\] \.void-frame \{ border-radius: 0; \}/);
     // Aucun sélecteur de thème : la règle vaut pour void, clair et journal.
     assert.doesNotMatch(block.split("\n").slice(0, 6).join("\n"), /data-theme/);
+  });
+}
+
+// Sans classe fixée, GTK nomme la fenêtre d'après le binaire (« cryptoview ») et la barre des
+// tâches ne la rattache pas au .desktop. Le code fixe la classe sous Linux seulement, avant GTK ;
+// glib n'est une dépendance que de la cible Linux : Windows et Android ne changent pas.
+for (const [app, id] of APPS) {
+  test(`${id} : le .desktop déclare la classe de fenêtre fixée par le code`, () => {
+    const lib = read(`apps/${app}/src-tauri/src/lib.rs`);
+    const fixed = /^pub const LINUX_WINDOW_CLASS: &str = "([^"]+)";$/m.exec(lib)?.[1];
+    assert.equal(fixed, id);
+    const desktop = read(`apps/${app}/packaging/flatpak/${id}.desktop`);
+    assert.deepEqual([...desktop.matchAll(/^StartupWMClass=(.*)$/gm)].map((match) => match[1]), [fixed]);
+    assert.match(lib, /#\[cfg\(target_os = "linux"\)\]\n    set_linux_window_class\(\);\n    tauri::Builder::default\(\)/);
+    assert.match(lib, /fn set_linux_window_class\(\) \{\n    glib::set_prgname\(Some\(LINUX_WINDOW_CLASS\)\);\n\}/);
+    const cargo = read(`apps/${app}/src-tauri/Cargo.toml`);
+    const common = cargo.slice(cargo.indexOf("[dependencies]"), cargo.indexOf("\n[", cargo.indexOf("[dependencies]") + 1));
+    assert.doesNotMatch(common, /^glib =/m);
+    assert.match(cargo, /^\[target\.'cfg\(target_os = "linux"\)'\.dependencies\]\nglib = "0\.22"$/m);
   });
 }
 

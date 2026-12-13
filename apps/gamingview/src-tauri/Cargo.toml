@@ -1,6 +1,6 @@
 [package]
 name = "gamingview"
-version = "0.9.0"
+version = "0.9.1"
 description = "GamingView, journal local des jeux vidéo, de l'IA, de l'informatique et du matériel"
 authors = ["Mr-Aurevo-X"]
 license = "GPL-3.0-or-later"
@@ -28,6 +28,10 @@ viewkit-platform = { path = "../../../crates/viewkit-platform" }
 
 [dev-dependencies]
 http = "1"
+
+# Classe de fenêtre sous Linux (voir LINUX_WINDOW_CLASS) : déjà tirée par Tauri, aucune nouvelle crate.
+[target.'cfg(target_os = "linux")'.dependencies]
+glib = "0.22"
 
 [profile.release]
 panic = "abort"

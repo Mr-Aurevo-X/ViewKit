@@ -12,10 +12,10 @@ test("version_is_aligned", () => {
   const pkg = JSON.parse(read("package.json")) as { version: string };
   const tauri = JSON.parse(read("src-tauri/tauri.conf.json")) as { version: string };
   const cargo = read("src-tauri/Cargo.toml").match(/^version\s*=\s*"([^"]+)"/m)?.[1];
-  assert.equal(pkg.version, "2.2.0");
-  assert.equal(tauri.version, "2.2.0");
-  assert.equal(cargo, "2.2.0");
-  assert.equal(APP_VERSION, "2.2.0");
+  assert.equal(pkg.version, "2.2.1");
+  assert.equal(tauri.version, "2.2.1");
+  assert.equal(cargo, "2.2.1");
+  assert.equal(APP_VERSION, "2.2.1");
 });
 
 test("identity_is_pluriview", () => {

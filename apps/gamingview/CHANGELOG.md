@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1
+
+- **Linux** : la barre des tâches (KDE Plasma et autres) rattache maintenant la fenêtre à l'icône de l'app. La classe de la fenêtre (app ID Wayland, WM_CLASS X11) est désormais `org.mraurevox.GamingView`, l'ID du Flatpak, et le fichier `.desktop` déclare le même `StartupWMClass`. Windows et Android ne changent pas.
+
 ## 0.9.0
 
 - **Linux** : première édition Linux, dans son propre dépôt `Mr-Aurevo-X/GamingView-Linux`. Flatpak sur le runtime GNOME 51, réglages et caches dans les dossiers XDG, vérification de version opt-in (désactivée par défaut) sur ce dépôt, fenêtre opaque au cadre rectangulaire, icône au style de la suite. Windows et Android ne changent pas.

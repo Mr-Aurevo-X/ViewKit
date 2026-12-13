@@ -41,8 +41,10 @@ path. Most of the network code (SSRF guards, capped reads, translation) stays in
 
 - App IDs (approved): `org.mraurevox.CryptoView`, `org.mraurevox.GamingView`,
   `org.mraurevox.PluriView`. The Tauri identifier `be.*.desktop` does not change, so
-  the Windows and Android data folders stay where they are. On Linux the Wayland
-  `app_id` is the binary name, hence `StartupWMClass=<app>` in the `.desktop` file.
+  the Windows and Android data folders stay where they are. On Linux the window class
+  (Wayland `app_id`, X11 `WM_CLASS`) is set to the app ID before GTK starts
+  (`LINUX_WINDOW_CLASS` in `src-tauri/src/lib.rs`), and the `.desktop` file declares
+  `StartupWMClass=<app-id>`, so the task bar attaches the window to its icon.
 - Files: `apps/<app>/packaging/flatpak/<app-id>.{yml,desktop,metainfo.xml}`, licence files,
   and Linux-only icons in the suite's hub style (`<app-id>.svg` plus `<app-id>-{128,256,512}.png`
   made from it with `rsvg-convert`). The Windows and Android icons in `src-tauri/icons` are

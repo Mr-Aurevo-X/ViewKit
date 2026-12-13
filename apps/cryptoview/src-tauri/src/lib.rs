@@ -935,8 +935,22 @@ fn write_cache(app: tauri::AppHandle, json: String) -> Result<(), String> {
     std::fs::write(path, json).map_err(|_| "Cache inaccessible".to_string())
 }
 
+/// Classe de la fenêtre sous Linux : app_id Wayland et WM_CLASS X11. Égale à l'id Flatpak et au
+/// `StartupWMClass` du `.desktop`, pour que la barre des tâches rattache la fenêtre à son icône.
+/// Sans elle, GTK prend le nom du binaire. Windows et Android ne sont pas concernés.
+pub const LINUX_WINDOW_CLASS: &str = "org.mraurevox.CryptoView";
+
+/// À appeler avant que GTK ne s'initialise (donc avant `tauri::Builder`). Le nom du programme
+/// donne l'app_id Wayland et le WM_CLASS X11 ; `gdk::set_program_class` panique avant `gdk::init`.
+#[cfg(target_os = "linux")]
+fn set_linux_window_class() {
+    glib::set_prgname(Some(LINUX_WINDOW_CLASS));
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    #[cfg(target_os = "linux")]
+    set_linux_window_class();
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
@@ -1138,5 +1152,21 @@ mod tests {
             viewkit_platform::check_updates_enabled(None),
             !cfg!(target_os = "linux")
         );
+    }
+}
+
+#[cfg(test)]
+mod linux_window_class_tests {
+    use super::LINUX_WINDOW_CLASS;
+
+    // Le .desktop installé par le Flatpak doit déclarer la classe fixée par le code, et l'id
+    // Flatpak doit être la même : sinon KDE ne rattache pas la fenêtre à son icône.
+    #[test]
+    fn desktop_file_declares_the_window_class_set_by_the_code() {
+        let desktop = include_str!("../../packaging/flatpak/org.mraurevox.CryptoView.desktop");
+        let declared: Vec<&str> = desktop.lines().filter_map(|line| line.strip_prefix("StartupWMClass=")).collect();
+        assert_eq!(declared, [LINUX_WINDOW_CLASS]);
+        let manifest = include_str!("../../packaging/flatpak/org.mraurevox.CryptoView.yml");
+        assert!(manifest.lines().any(|line| line == format!("app-id: {LINUX_WINDOW_CLASS}")));
     }
 }
