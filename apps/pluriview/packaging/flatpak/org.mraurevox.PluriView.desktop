@@ -2,11 +2,12 @@
 Type=Application
 Version=1.5
 Name=PluriView
-Comment=Journal local de la Belgique, de l'Europe et du monde
+Comment=Local news for Belgium, Europe and the world
+Comment[fr]=Journal local de la Belgique, de l'Europe et du monde
 Exec=pluriview
 Icon=org.mraurevox.PluriView
 Terminal=false
 Categories=Network;News;
-Keywords=actualités;news;belgique;europe;
+Keywords=news;rss;journal;actualités;belgium;europe;belgique;
 StartupNotify=true
 StartupWMClass=pluriview

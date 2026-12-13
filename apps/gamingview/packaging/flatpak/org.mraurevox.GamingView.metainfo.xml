@@ -3,10 +3,11 @@
 <component type="desktop-application">
   <id>org.mraurevox.GamingView</id>
   <name>GamingView</name>
-  <summary>Journal local des jeux vidéo et de la tech</summary>
+  <summary>Local journal of games, AI and tech</summary>
+  <summary xml:lang="fr">Journal local des jeux vidéo et de la tech</summary>
   <description>
-    <p>Journal local des jeux vidéo, de l'IA, de l'informatique et du matériel, à partir de flux publics, avec suivi des prix des composants.</p>
-    <p>Local-first : aucune télémétrie, aucun compte. L'application lit seulement les flux et API publics qu'elle déclare. La vérification des nouvelles versions est désactivée par défaut ; les mises à jour arrivent par Flatpak.</p>
+    <p>GamingView is a local journal of games, AI, computing and the hardware industry, read from public feeds, with public price indices for components.</p>
+    <p>Local-first: no telemetry, no account. The app only reads the public feeds and APIs it declares. The new-version check is off by default; updates come through Flatpak.</p>
   </description>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>

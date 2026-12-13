@@ -2,11 +2,12 @@
 Type=Application
 Version=1.5
 Name=GamingView
-Comment=Journal local des jeux vidéo et de la tech
+Comment=Local journal of games, AI and tech
+Comment[fr]=Journal local des jeux vidéo et de la tech
 Exec=gamingview
 Icon=org.mraurevox.GamingView
 Terminal=false
 Categories=Network;News;
-Keywords=jeux;gaming;matériel;news;IA;
+Keywords=news;rss;journal;actualités;games;gaming;hardware;AI;
 StartupNotify=true
 StartupWMClass=gamingview

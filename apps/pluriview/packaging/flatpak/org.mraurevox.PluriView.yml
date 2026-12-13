@@ -15,6 +15,10 @@ finish-args:
   - --socket=wayland
   - --socket=fallback-x11
   - --device=dri
+  # WebKitGTK dans le bac à sable : le rendu dmabuf provoque une erreur de protocole
+  # Wayland (« Error 71 ») avec certains pilotes (NVIDIA). Variable d'environnement,
+  # pas une permission.
+  - --env=WEBKIT_DISABLE_DMABUF_RENDERER=1
   # Lecteur de flux : lit les flux RSS et API publics déclarés dans l'app
   # (et, si l'utilisateur l'active, le numéro de version sur PluriView-Linux-Releases).
   - --share=network

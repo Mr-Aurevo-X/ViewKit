@@ -29,7 +29,10 @@ for (const [app, id] of APPS) {
     assert.match(manifest, new RegExp(`^app-id: ${id.replace(/\./g, "\\.")}$`, "m"));
     assert.match(manifest, /^runtime: org\.gnome\.Platform$/m);
     const args = manifest.slice(manifest.indexOf("finish-args:"), manifest.indexOf("modules:"));
-    const granted = [...args.matchAll(/^\s+- (--\S+)/gm)].map((match) => match[1]);
+    const all = [...args.matchAll(/^\s+- (--\S+)/gm)].map((match) => match[1]);
+    // Les --env= ne donnent aucun accès ; seul le contournement dmabuf de WebKitGTK est admis.
+    assert.deepEqual(all.filter((arg) => arg.startsWith("--env=")), ["--env=WEBKIT_DISABLE_DMABUF_RENDERER=1"]);
+    const granted = all.filter((arg) => !arg.startsWith("--env="));
     assert.deepEqual(granted.sort(), [
       "--device=dri",
       "--filesystem=xdg-config/Mr-Aurevo-X:create",
