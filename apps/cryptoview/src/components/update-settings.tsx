@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "@/components/i18n-provider";
-import { t } from "@/i18n";
+import { sourceError, t } from "@/i18n";
 import { checksUpdatesByDefault } from "@viewkit/core";
 import { checkUpdate, inDesktop, onLinux, setUpdateCheck, updateFailure, type UpdateInfo } from "@/lib/desktop";
 
@@ -52,7 +52,7 @@ export function UpdateSettings() {
 
   function failure(raw: string): string {
     const found = updateFailure(raw);
-    return found.key === "updNoRelease" ? t(ui, "updNoRelease") : t(ui, "updFailed", { error: found.error });
+    return found.key === "updNoRelease" ? t(ui, "updNoRelease") : t(ui, "updFailed", { error: sourceError(found.error, ui) });
   }
 
   return (
@@ -76,7 +76,7 @@ export function UpdateSettings() {
         </p>
       ) : null}
       {info && !info.error && !info.newer && info.latest ? <p className="note">{t(ui, "updUpToDate", { current: info.current })}</p> : null}
-      {error ? <p className="note">{t(ui, "updFailed", { error })}</p> : null}
+      {error ? <p className="note">{t(ui, "updFailed", { error: sourceError(error, ui) })}</p> : null}
     </fieldset>
   );
 }

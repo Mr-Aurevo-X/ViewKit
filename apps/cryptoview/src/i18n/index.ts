@@ -79,6 +79,20 @@ const ERROR_KEY: Record<string, MessageKey> = {
   "Réponse trop lourde": "errHeavy",
   "Hors de l'application": "errOutside",
   "Réponse inattendue": "errUnexpected",
+  "Source injoignable": "errSource",
+  "Limite de requêtes atteinte": "errRateLimit",
+  "GitHub injoignable": "errGithub",
+  "Client indisponible": "errClient",
+  "Réponse illisible": "errUnreadable",
+  "Release inattendue": "errRelease",
+  "Dossier local introuvable": "errFolder",
+  "Dossier local inaccessible": "errFolderAccess",
+  "Trop de flux": "errTooManyFeeds",
+  "Trop de textes": "errTooManyTexts",
+  "Identifiant refusé": "errIdRefused",
+  "Demande refusée": "errRequestRefused",
+  "Cache trop lourd": "errCacheHeavy",
+  "Cache inaccessible": "errCacheAccess",
 };
 
 function fill(template: string, vars?: Record<string, string | number>): string {

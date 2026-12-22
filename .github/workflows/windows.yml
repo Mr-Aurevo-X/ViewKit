@@ -1,7 +1,6 @@
 # Copyright (C) 2026 Mr-Aurevo-X
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Build Windows complet d'une app, lancé à la main depuis l'onglet Actions :
-# les minutes Windows comptent double sur un dépôt privé.
+# Build Windows complet d'une app, lancé à la main depuis l'onglet Actions.
 # Les releases sont construites et testées sur la machine de build.
 
 name: Windows

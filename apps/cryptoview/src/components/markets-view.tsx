@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "@/components/i18n-provider";
-import { t } from "@/i18n";
+import { sourceError, t } from "@/i18n";
 import { inDesktop, readGlobal, readMarket, type MarketFile } from "@/lib/desktop";
 import { formatMoment } from "@/lib/format";
 import { BubblesView } from "./bubbles-view";
@@ -169,11 +169,11 @@ export function MarketsView({
       {file ? (
         <p className="note">
           {file.stale
-            ? t(ui, "mkKept", { when: formatMoment(file.fetchedAt, ui), error: file.error ?? "" })
+            ? t(ui, "mkKept", { when: formatMoment(file.fetchedAt, ui), error: sourceError(file.error ?? "", ui) })
             : t(ui, "mkRead", { when: formatMoment(file.fetchedAt, ui) })}
         </p>
       ) : null}
-      {error && !file ? <p className="empty">{t(ui, "mkFailed", { error })}</p> : null}
+      {error && !file ? <p className="empty">{t(ui, "mkFailed", { error: sourceError(error, ui) })}</p> : null}
       {loading && !file ? (
         <div aria-hidden="true">
           <div className="skeleton" />

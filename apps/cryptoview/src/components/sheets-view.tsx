@@ -3,7 +3,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { useI18n } from "@/components/i18n-provider";
-import { t, type MessageKey } from "@/i18n";
+import { sourceError, t, type MessageKey } from "@/i18n";
 import { inDesktop, readChart, readCoin, readMarket } from "@/lib/desktop";
 import { formatDate, formatMoment } from "@/lib/format";
 import {
@@ -219,7 +219,7 @@ export function SheetsView({
         </label>
       </div>
       {loading && !sheet ? <p className="note">{t(ui, "shReading")}</p> : null}
-      {error && !sheet ? <p className="empty">{t(ui, "shFailed", { error })}</p> : null}
+      {error && !sheet ? <p className="empty">{t(ui, "shFailed", { error: sourceError(error, ui) })}</p> : null}
       {sheet ? (
         <>
           <header className="sheet-head">

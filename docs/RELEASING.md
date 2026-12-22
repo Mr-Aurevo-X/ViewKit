@@ -1,6 +1,6 @@
 # Releasing a View app
 
-The code stays in this private repository. Installers are published on each app's public release repository:
+The code is in this public repository. Installers are published on each app's public release repository:
 
 | App | Release repository |
 |-----|--------------------|
