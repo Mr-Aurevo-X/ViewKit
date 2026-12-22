@@ -349,6 +349,8 @@ main { padding: 0.6rem 1.1rem 2.5rem; min-width: 0; }
 .settings { max-width: 40rem; display: grid; gap: 0.8rem; }
 .settings > label { display: grid; gap: 0.35rem; }
 .settings > label select { width: 100%; padding: 0.35rem; }
+.settings, .settings fieldset { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.settings select { min-width: 0; max-width: 100%; }
 .settings fieldset { border: 1px solid var(--rule); padding: 0.8rem; display: grid; gap: 0.45rem; }
 .check { display: flex; gap: 0.5rem; align-items: center; }
 .charter { max-width: 42rem; }
