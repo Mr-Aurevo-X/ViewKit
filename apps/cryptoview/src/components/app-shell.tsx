@@ -174,6 +174,12 @@ export function AppShell({ initial }: { initial: WirePayload }) {
     document.documentElement.dataset.theme = settings.theme;
   }, [settings.theme]);
 
+  // Une autre rubrique s'ouvre en haut de page, pas à la hauteur où l'on avait défilé.
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    pageRef.current?.scrollTo(0, 0);
+  }, [settings.view]);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "/" && document.activeElement?.tagName !== "INPUT") {
@@ -370,7 +376,7 @@ export function AppShell({ initial }: { initial: WirePayload }) {
   return (
     <I18nProvider ui={ui} items={translationItems} fetchedAt={wire.fetchedAt}>
     <>
-      <div className="app">
+      <div className="app" ref={pageRef}>
       <a className="skip" href="#contenu">
         {t(ui, "skip")}
       </a>

@@ -74,7 +74,7 @@ function WindowBar({ view, ui }: { view: string; ui: UiLang }) {
           MAX
         </button>
         <button type="button" className="titlebar-close" aria-label={t(ui, "winClose")} onClick={() => void run("close")}>
-          CLOSE
+          {t(ui, "winClose")}
         </button>
       </div>
     </div>

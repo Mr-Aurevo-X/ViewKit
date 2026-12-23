@@ -473,7 +473,7 @@ html[data-platform="linux"] .void-frame { border-radius: 0; }
 .titlebar-view { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .titlebar-controls { display: flex; }
 .titlebar-controls button {
-  width: 46px;
+  min-width: 46px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -481,7 +481,8 @@ html[data-platform="linux"] .void-frame { border-radius: 0; }
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.16em;
-  padding: 0;
+  padding: 0 0.6rem;
+  text-transform: uppercase;
 }
 .titlebar-controls button:hover,
 .titlebar-controls button:focus-visible { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
