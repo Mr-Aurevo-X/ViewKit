@@ -93,7 +93,8 @@ export async function setUpdateCheck(enabled: boolean): Promise<boolean> {
   return invoke<boolean>("set_update_check", { enabled });
 }
 
-/** Message d'échec lisible : un dépôt de releases absent ou encore privé répond 404. */
-export function updateFailure(error: string): { key: "updNoRelease" } | { key: "updFailed"; error: string } {
-  return /^HTTP 40[34]$/.test(error.trim()) ? { key: "updNoRelease" } : { key: "updFailed", error };
+/** Message d'échec lisible. Sous Linux, un dépôt de releases absent ou encore privé répond 404 ;
+ * sous Windows, 403 veut dire que GitHub limite les demandes : le message Flatpak n'y a pas de sens. */
+export function updateFailure(error: string, linux = onLinux()): { key: "updNoRelease" } | { key: "updFailed"; error: string } {
+  return linux && /^HTTP 40[34]$/.test(error.trim()) ? { key: "updNoRelease" } : { key: "updFailed", error };
 }

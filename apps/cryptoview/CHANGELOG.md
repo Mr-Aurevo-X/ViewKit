@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2
+
+- **English interface: error messages are now in English.** Messages about the market, the coin sheets, an unreachable source, the request limit and the update check were shown in French.
+- **Settings**: when the update check choice cannot be saved, the message now says so.
+
 ## 0.5.1
 
 - **Linux**: the task bar (KDE Plasma and others) now attaches the window to the app's icon. The window class (Wayland app ID, X11 WM_CLASS) is now `org.mraurevox.CryptoView`, the Flatpak app ID, and the `.desktop` file declares the same `StartupWMClass`. Windows and Android are unchanged.

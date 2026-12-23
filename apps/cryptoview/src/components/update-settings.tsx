@@ -14,7 +14,7 @@ export function UpdateSettings() {
   // Sous Linux la vérification est opt-in : décochée tant que le backend n'a pas répondu.
   const [enabled, setEnabled] = useState(checksUpdatesByDefault());
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ key: "updFailed" | "updNotSaved"; raw: string } | null>(null);
 
   useEffect(() => {
     if (!inDesktop()) return;
@@ -34,7 +34,7 @@ export function UpdateSettings() {
     try {
       setEnabled(await setUpdateCheck(next));
     } catch (reason) {
-      setError(String(reason ?? ""));
+      setError({ key: "updNotSaved", raw: String(reason ?? "") });
     }
   }
 
@@ -44,7 +44,7 @@ export function UpdateSettings() {
     try {
       setInfo(await checkUpdate(true));
     } catch (reason) {
-      setError(String(reason ?? ""));
+      setError({ key: "updFailed", raw: String(reason ?? "") });
     } finally {
       setBusy(false);
     }
@@ -76,7 +76,7 @@ export function UpdateSettings() {
         </p>
       ) : null}
       {info && !info.error && !info.newer && info.latest ? <p className="note">{t(ui, "updUpToDate", { current: info.current })}</p> : null}
-      {error ? <p className="note">{t(ui, "updFailed", { error: sourceError(error, ui) })}</p> : null}
+      {error ? <p className="note">{t(ui, error.key, { error: sourceError(error.raw, ui) })}</p> : null}
     </fieldset>
   );
 }

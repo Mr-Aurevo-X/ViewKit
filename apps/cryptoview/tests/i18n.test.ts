@@ -25,6 +25,13 @@ test("chaque erreur du backend a un texte anglais", () => {
   const rust = readFileSync("src-tauri/src/lib.rs", "utf8");
   const errors = new Set([...rust.matchAll(/"([A-ZÀ-Ý][^"\\{]*)"\.to_string\(\)/g)].map((found) => found[1] ?? ""));
   assert.ok(errors.size > 15, `${errors.size} messages trouvés`);
+  // L'enregistrement du réglage « mises à jour » est dans la bibliothèque commune.
+  const platform = readFileSync("../../crates/viewkit-platform/src/lib.rs", "utf8");
+  const start = platform.indexOf("pub fn write_suite_setting");
+  const body = platform.slice(start, platform.indexOf("\n}", start));
+  const saving = [...body.matchAll(/"([^"\\{]+)"\.to_string\(\)/g)].map((found) => found[1] ?? "");
+  assert.ok(saving.length >= 3, `${saving.length} messages trouvés`);
+  for (const error of saving) errors.add(error);
   const untranslated = [...errors].filter((error) => sourceError(error, "en") === error);
   assert.deepEqual(untranslated, []);
 });

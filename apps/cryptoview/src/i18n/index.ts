@@ -91,6 +91,8 @@ const ERROR_KEY: Record<string, MessageKey> = {
   "Trop de textes": "errTooManyTexts",
   "Identifiant refusé": "errIdRefused",
   "Demande refusée": "errRequestRefused",
+  "user-settings.json illisible, non modifié": "errSettingsUnreadable",
+  "Écriture impossible": "errWrite",
   "Cache trop lourd": "errCacheHeavy",
   "Cache inaccessible": "errCacheAccess",
 };
