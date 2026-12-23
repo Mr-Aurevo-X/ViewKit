@@ -1,6 +1,6 @@
 [package]
 name = "cryptoview"
-version = "0.5.2"
+version = "0.5.3"
 description = "CryptoView, journal local de la crypto : actus, cours, fiches, analyses"
 authors = ["Mr-Aurevo-X"]
 license = "GPL-3.0-or-later"

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.3
+
+- New app icon.
+- Pages open at the top.
+- Close button translated.
+
 ## 0.5.2
 
 - **English interface: error messages are now in English.** Messages about the market, the coin sheets, an unreachable source, the request limit and the update check were shown in French.

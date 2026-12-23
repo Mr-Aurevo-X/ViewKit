@@ -631,7 +631,7 @@ dependencies = [
 
 [[package]]
 name = "cryptoview"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "glib",
  "reqwest 0.12.28",

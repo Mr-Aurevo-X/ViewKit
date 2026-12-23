@@ -1156,7 +1156,7 @@ dependencies = [
 
 [[package]]
 name = "gamingview"
-version = "0.9.1"
+version = "0.9.2"
 dependencies = [
  "glib",
  "http",

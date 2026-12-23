@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.2
+
+- New app icon.
+- Pages open at the top.
+- Close button translated.
+
 ## 2.2.1
 
 - **Linux**: the task bar (KDE Plasma and others) now attaches the window to the app's icon. The window class (Wayland app ID, X11 WM_CLASS) is now `org.mraurevox.PluriView`, the Flatpak app ID, and the `.desktop` file declares the same `StartupWMClass`. Windows and Android are unchanged.
