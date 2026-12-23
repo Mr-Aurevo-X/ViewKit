@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="4" fill="#1c1915"/>
-  <text x="16" y="23" text-anchor="middle" font-family="Palatino, Georgia, serif" font-size="18" fill="#f3efe4">P</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#12141a"/><g transform="translate(64 64) scale(1.18) translate(-64 -64)"><circle cx="64" cy="64" r="37" fill="#1b5133" stroke="#33ff7a" stroke-width="9" stroke-linejoin="round"/><ellipse cx="64" cy="64" rx="15" ry="37" fill="none" stroke="#a3ffc3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 64H100" fill="none" stroke="#a3ffc3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
